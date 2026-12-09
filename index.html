@@ -1,0 +1,2891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETUALANGAN MATEMATIKA: FUNGSI KOMPOSISI</title>
+
+  <!-- Google Fonts: Press Start 2P (Pixel Retro) & Plus Jakarta Sans (Materi Nyaman Dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX untuk Rendering Rumus Matematika Tajam -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg-void: #07070c;
+      --bg-card: #121222;
+      --hot-pink: #ff3b9a;
+      --neon-pink: #ff66b3;
+      --pastel-pink: #ffc2df;
+      --pastel-pink-light: #ffe0ef;
+      --electric-green: #2ee673;
+      --dark-green: #14803c;
+      --electric-blue: #5c6bff;
+      --deep-blue: #283593;
+      --neon-purple: #a855f7;
+      --bright-yellow: #fde047;
+      --gold-coin: #facc15;
+      --text-dark: #181326;
+      --text-light: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-light);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    /* Typography Helpers */
+    .font-pixel {
+      font-family: 'Press Start 2P', monospace;
+      line-height: 1.5;
+    }
+
+    .pixelated {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Starfield Background Canvas */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Main Wrapper above stars */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==================== TOP HUD BAR ==================== */
+    .top-hud {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 7, 12, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 3px solid var(--electric-blue);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.65rem;
+      color: var(--bright-yellow);
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .xp-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #141428;
+      border: 2px solid #fff;
+      padding: 4px 8px;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .xp-track {
+      width: 110px;
+      height: 12px;
+      background: #27273f;
+      border: 2px solid #000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--electric-green), #86efac);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hud-btn {
+      background: var(--hot-pink);
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 6px 10px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #000;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .hud-btn:hover {
+      background: #ff1f89;
+      transform: translate(-1px, -1px);
+    }
+
+    .hud-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #000;
+    }
+
+    /* ==================== RETRO PIXEL BUTTONS ==================== */
+    .btn-arcade {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.85rem;
+      padding: 14px 24px;
+      background: var(--electric-green);
+      color: #052e16;
+      border: 4px solid #ffffff;
+      outline: 4px solid var(--dark-green);
+      box-shadow: 0 6px 0 #064e3b, 0 0 20px rgba(46, 230, 115, 0.5);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.12s ease;
+    }
+
+    .btn-arcade:hover {
+      transform: translateY(-2px);
+      background: #4ade80;
+      box-shadow: 0 8px 0 #064e3b, 0 0 28px rgba(46, 230, 115, 0.8);
+    }
+
+    .btn-arcade:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #064e3b;
+    }
+
+    .btn-pixel-pink {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.68rem;
+      padding: 10px 16px;
+      background: var(--hot-pink);
+      color: #fff;
+      border: 3px solid #fff;
+      box-shadow: 4px 4px 0 #181326;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .btn-pixel-pink:hover {
+      background: #e11d78;
+      transform: translate(-1px, -1px);
+    }
+
+    .btn-pixel-yellow {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.68rem;
+      padding: 10px 16px;
+      background: var(--bright-yellow);
+      color: var(--text-dark);
+      border: 3px solid var(--text-dark);
+      box-shadow: 4px 4px 0 var(--text-dark);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .btn-pixel-yellow:hover {
+      background: #fef08a;
+      transform: translate(-1px, -1px);
+    }
+
+    .btn-pixel-blue {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.65rem;
+      padding: 10px 14px;
+      background: var(--electric-blue);
+      color: #fff;
+      border: 3px solid #fff;
+      box-shadow: 4px 4px 0 #000;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .btn-pixel-blue:hover {
+      background: #4353ff;
+    }
+
+    /* ==================== HERO SCREEN (START GAME) ==================== */
+    .hero-section {
+      position: relative;
+      min-height: calc(100vh - 52px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 16px 0;
+      overflow: hidden;
+    }
+
+    .hero-frame {
+      width: 100%;
+      max-width: 920px;
+      border: 4px solid var(--electric-green);
+      border-radius: 24px;
+      background: rgba(7, 7, 15, 0.78);
+      box-shadow: 0 0 28px rgba(46, 230, 115, 0.25), inset 0 0 24px rgba(46, 230, 115, 0.12);
+      padding: 36px 24px 42px;
+      text-align: center;
+      position: relative;
+      margin: auto 0;
+    }
+
+    .hero-badge {
+      color: var(--electric-green);
+      font-size: clamp(0.65rem, 1.8vw, 0.95rem);
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .hero-title {
+      font-size: clamp(1.2rem, 3.6vw, 2.3rem);
+      color: #ffffff;
+      text-shadow: 4px 4px 0 var(--hot-pink), -2px -2px 0 var(--electric-blue);
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 2.5vw, 1.5rem);
+      color: var(--neon-pink);
+      text-shadow: 3px 3px 0 #1e1b4b;
+      margin-bottom: 24px;
+    }
+
+    .hero-desc {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: #e2e8f0;
+      font-size: 0.98rem;
+      background: rgba(24, 24, 48, 0.85);
+      border: 2px dashed var(--neon-purple);
+      padding: 14px 18px;
+    }
+
+    /* Pixel Clouds Floating */
+    .pixel-cloud {
+      position: absolute;
+      pointer-events: none;
+      animation: floatCloud 6s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes floatCloud {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-10px); }
+    }
+
+    /* Hero Pixel Landscape Ground */
+    .hero-ground-wrap {
+      width: 100%;
+      margin-top: 28px;
+      position: relative;
+    }
+
+    .hero-sprites-row {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      bottom: -4px;
+    }
+
+    .pixel-grass-strip {
+      height: 26px;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #2ee673 0px,
+          #2ee673 16px,
+          #16a34a 16px,
+          #16a34a 32px
+        );
+      border-top: 4px solid #86efac;
+      border-bottom: 4px solid #1e3a8a;
+      position: relative;
+    }
+
+    .pixel-brick-strip {
+      height: 16px;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #3b82f6 0px,
+          #3b82f6 24px,
+          #1d4ed8 24px,
+          #1d4ed8 48px
+        );
+    }
+
+    /* ==================== MARQUEE DIVIDER ==================== */
+    .marquee-divider {
+      width: 100%;
+      background: var(--electric-blue);
+      border-top: 4px solid #93c5fd;
+      border-bottom: 4px solid #1e1b4b;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      z-index: 5;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: marqueeScroll 24s linear infinite;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.72rem;
+      color: var(--bright-yellow);
+      text-shadow: 2px 2px 0 #1e1b4b;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==================== RETRO OS POPUP WINDOW ==================== */
+    .retro-window {
+      background: var(--pastel-pink);
+      color: var(--text-dark);
+      border: 4px solid var(--hot-pink);
+      box-shadow: 6px 6px 0 var(--hot-pink), 10px 10px 0 rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+
+    .retro-win-bar {
+      background: var(--hot-pink);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 3px solid var(--text-dark);
+    }
+
+    .retro-win-title {
+      background: var(--bright-yellow);
+      color: var(--text-dark);
+      border: 2px solid var(--text-dark);
+      padding: 4px 10px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.62rem;
+      box-shadow: 2px 2px 0 var(--text-dark);
+    }
+
+    .retro-win-controls {
+      display: flex;
+      gap: 4px;
+    }
+
+    .retro-win-controls span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: var(--pastel-pink-light);
+      color: var(--text-dark);
+      border: 2px solid var(--text-dark);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      font-weight: bold;
+      user-select: none;
+    }
+
+    .retro-win-body {
+      padding: 20px;
+    }
+
+    /* ==================== CONTAINER ==================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 16px;
+    }
+
+    /* ==================== PROFILE & HANDHELD CONSOLE (ALA REFERENSI) ==================== */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .profile-grid {
+        grid-template-columns: 240px 1fr 310px;
+      }
+    }
+
+    .level-callout h2 {
+      font-size: 1.5rem;
+      color: var(--neon-pink);
+      text-shadow: 3px 3px 0 #3b0764;
+      margin-bottom: 12px;
+    }
+
+    .level-callout .sub-label {
+      font-size: 0.72rem;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .level-callout .player-display-name {
+      font-size: 1rem;
+      color: var(--electric-green);
+      text-shadow: 2px 2px 0 #052e16;
+      word-break: break-word;
+    }
+
+    /* Nintendo DS / Retro Handheld Pink Console */
+    .ds-console {
+      max-width: 380px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .ds-top-shell {
+      background: linear-gradient(180deg, #ff4fa3 0%, #e11d78 100%);
+      border: 4px solid #181326;
+      border-radius: 18px 18px 8px 8px;
+      padding: 14px 16px;
+      box-shadow: inset 0 4px 0 #ff85c0, 0 6px 0 #9d174d;
+    }
+
+    .ds-top-screen {
+      background: #1c352d;
+      border: 5px solid #181326;
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 155px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .ds-hinge {
+      height: 18px;
+      background: linear-gradient(90deg, #be185d 0%, #ff66b3 20%, #ff66b3 80%, #be185d 100%);
+      border-left: 4px solid #181326;
+      border-right: 4px solid #181326;
+      margin: 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 12px;
+    }
+
+    .ds-led {
+      width: 10px;
+      height: 6px;
+      background: var(--electric-green);
+      box-shadow: 0 0 6px var(--electric-green);
+    }
+
+    .ds-bottom-shell {
+      background: linear-gradient(180deg, #ff4fa3 0%, #db2777 100%);
+      border: 4px solid #181326;
+      border-radius: 8px 8px 20px 20px;
+      padding: 14px;
+      box-shadow: inset 0 3px 0 #ff85c0, 0 8px 0 #831843;
+      display: grid;
+      grid-template-columns: 64px 1fr 64px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .ds-dpad {
+      width: 52px;
+      height: 52px;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .ds-dpad::before,
+    .ds-dpad::after {
+      content: '';
+      position: absolute;
+      background: #27273a;
+      border: 2px solid #000;
+    }
+
+    .ds-dpad::before {
+      width: 18px;
+      height: 52px;
+      left: 17px;
+      top: 0;
+    }
+
+    .ds-dpad::after {
+      width: 52px;
+      height: 18px;
+      left: 0;
+      top: 17px;
+    }
+
+    .ds-touch-screen {
+      background: #f472b6;
+      border: 4px solid #181326;
+      padding: 8px;
+      background-image:
+        linear-gradient(to right, rgba(24, 19, 38, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 19, 38, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+      text-align: center;
+    }
+
+    .ds-abxy {
+      display: grid;
+      grid-template-columns: repeat(2, 20px);
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .ds-btn-round {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #27273a;
+      border: 2px solid #000;
+      color: #fff;
+      font-size: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    .dashed-connector {
+      border-top: 3px dashed #cbd5e1;
+      margin: 18px auto;
+      width: 70%;
+    }
+
+    .sub-windows-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .sub-windows-grid {
+        grid-template-columns: 1fr 1.2fr;
+      }
+    }
+
+    /* ==================== ADVENTURE MAP (PETA LEVEL) ==================== */
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .level-node {
+      background: #14142b;
+      border: 3px solid var(--electric-blue);
+      padding: 16px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .level-node:hover {
+      transform: translateY(-4px);
+      border-color: var(--bright-yellow);
+      box-shadow: 0 6px 0 var(--electric-blue), 0 0 18px rgba(253, 224, 71, 0.35);
+    }
+
+    .level-node.active-node {
+      border-color: var(--hot-pink);
+      background: #23132e;
+      box-shadow: 0 6px 0 var(--hot-pink);
+    }
+
+    .level-node.completed-node {
+      border-color: var(--electric-green);
+    }
+
+    .node-tag {
+      display: inline-block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.58rem;
+      padding: 4px 8px;
+      background: var(--electric-blue);
+      color: #fff;
+    }
+
+    .level-node.completed-node .node-tag {
+      background: var(--electric-green);
+      color: #052e16;
+    }
+
+    .level-node.active-node .node-tag {
+      background: var(--hot-pink);
+      color: #fff;
+    }
+
+    /* ==================== LEARNING CONTENT STYLING ==================== */
+    .materi-content {
+      background: #fff8fc;
+      color: #181326;
+      border: 3px solid #181326;
+      padding: 22px;
+      margin-top: 12px;
+    }
+
+    .materi-content h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #9d174d;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      border-bottom: 2px dashed #f472b6;
+      padding-bottom: 4px;
+    }
+
+    .materi-content h3:first-child {
+      margin-top: 0;
+    }
+
+    .materi-content p,
+    .materi-content li {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+
+    .materi-content ul,
+    .materi-content ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .concept-box {
+      background: #eef2ff;
+      border-left: 5px solid var(--electric-blue);
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .example-box {
+      background: #fefce8;
+      border: 2px solid #ca8a04;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    .example-title {
+      font-weight: 800;
+      color: #854d0e;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #181326;
+      color: #fff;
+      padding: 16px;
+      margin: 14px 0;
+      border: 3px solid var(--neon-purple);
+    }
+
+    .flow-step {
+      background: #272744;
+      border: 2px solid var(--bright-yellow);
+      padding: 8px 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .flow-arrow {
+      font-family: 'Press Start 2P', monospace;
+      color: var(--electric-green);
+      font-size: 0.8rem;
+    }
+
+    /* Formula Cards Flip/Toggle */
+    .formula-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .formula-card {
+      background: #1e1b4b;
+      color: #fff;
+      border: 3px solid var(--neon-pink);
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .formula-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .formula-card-body {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #a855f7;
+      font-size: 0.9rem;
+      color: #fef08a;
+    }
+
+    .formula-card.open .formula-card-body {
+      display: block;
+    }
+
+    /* Interactive Function Machine */
+    .machine-panel {
+      background: #111126;
+      color: #fff;
+      border: 4px solid var(--electric-green);
+      padding: 18px;
+      margin: 18px 0;
+    }
+
+    .machine-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 12px 0 18px;
+    }
+
+    .machine-input {
+      background: #07070c;
+      color: var(--bright-yellow);
+      border: 2px solid var(--electric-green);
+      padding: 8px 12px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.8rem;
+      width: 110px;
+    }
+
+    .machine-select {
+      background: #1e1b4b;
+      color: #fff;
+      border: 2px solid var(--neon-pink);
+      padding: 8px 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+    }
+
+    .machine-pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      background: #07070c;
+      border: 2px dashed var(--electric-blue);
+    }
+
+    .machine-node {
+      padding: 10px 14px;
+      border: 3px solid #fff;
+      text-align: center;
+      min-width: 110px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .machine-node.pulse {
+      transform: scale(1.06);
+      box-shadow: 0 0 16px var(--bright-yellow);
+    }
+
+    /* Quiz & Evaluation */
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid #181326;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .quiz-option:hover {
+      background: #fce7f3;
+    }
+
+    .quiz-option input {
+      margin-top: 4px;
+      accent-color: var(--hot-pink);
+    }
+
+    .feedback-banner {
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-weight: 700;
+      border: 3px solid #181326;
+      display: none;
+    }
+
+    .feedback-banner.success {
+      display: block;
+      background: #bbf7d0;
+      color: #14532d;
+    }
+
+    .feedback-banner.error {
+      display: block;
+      background: #fecdd3;
+      color: #881337;
+    }
+
+    /* Matching Select */
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 10px;
+      background: #fff;
+      border: 2px solid #181326;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .match-row {
+        grid-template-columns: 1fr 1.3fr;
+        align-items: center;
+      }
+    }
+
+    .match-select {
+      width: 100%;
+      padding: 8px;
+      border: 2px solid var(--hot-pink);
+      background: #fff8fc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+    }
+
+    /* Scale 1-5 buttons for Reflection */
+    .scale-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .scale-btn {
+      padding: 8px 14px;
+      border: 2px solid #181326;
+      background: #fff;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.65rem;
+      cursor: pointer;
+    }
+
+    .scale-btn.selected {
+      background: var(--hot-pink);
+      color: #fff;
+    }
+
+    /* Modal Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 7, 12, 0.85);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Floating XP Toast */
+    .xp-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: var(--bright-yellow);
+      color: var(--text-dark);
+      border: 4px solid var(--text-dark);
+      box-shadow: 5px 5px 0 var(--hot-pink);
+      padding: 12px 16px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.65rem;
+      transform: translateY(140%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .xp-toast.show {
+      transform: translateY(0);
+    }
+
+    /* Achievement Badge */
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: #fff;
+      border: 2px solid #181326;
+      margin-bottom: 8px;
+      opacity: 0.55;
+    }
+
+    .badge-item.unlocked {
+      opacity: 1;
+      background: #fef9c3;
+      border-color: #ca8a04;
+    }
+
+    .hidden-section {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Latar Bintang Pixel -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Floating XP Notification -->
+  <div id="xpToast" class="xp-toast">+10 XP!</div>
+
+  <!-- MODAL PETUNJUK PERMAINAN -->
+  <div id="guideModal" class="modal-backdrop">
+    <div class="modal-box retro-window">
+      <div class="retro-win-bar">
+        <span class="retro-win-title">PETUNJUK PERMAINAN.EXE</span>
+        <div class="retro-win-controls">
+          <span>_</span><span>□</span><span style="cursor:pointer" onclick="closeModal('guideModal')">X</span>
+        </div>
+      </div>
+      <div class="retro-win-body">
+        <div class="materi-content">
+          <h3>Selamat Datang di Misi Fungsi Komposisi!</h3>
+          <p>Ikuti panduan bermain berikut agar petualangan belajarmu berjalan lancar:</p>
+          <ol>
+            <li><strong>Selesaikan Setiap Level Pembelajaran:</strong> Terdapat 6 Level materi utama, 1 <em>Final Mission</em> (Evaluasi Akhir), dan 1 <em>Final Log</em> (Refleksi).</li>
+            <li><strong>Pelajari Materi Sebelum Tantangan:</strong> Pahami penjelasan konsep, ilustrasi alur mesin fungsi, dan contoh soal sebelum menjawab misi tiap level.</li>
+            <li><strong>Kumpulkan XP dari Jawaban Benar:</strong> Setiap kuis kecil yang dijawab benar dan level yang diselesaikan akan menambah XP pada profilmu.</li>
+            <li><strong>Pantau Progres Belajar:</strong> Kamu bisa melihat persentase progres, XP, dan pencapaian (<em>Achievement</em>) di panel Profil Player serta HUD atas.</li>
+            <li><strong>Navigasi Bebas:</strong> Semua materi tetap dapat dibuka kembali kapan saja untuk mengulang pemahaman sebelum menghadapi evaluasi akhir.</li>
+            <li><strong>Evaluasi Akhir &amp; Refleksi:</strong> Setelah menguasai materi, taklukkan 10 soal di <em>Final Mission</em> dan tuliskan pengalaman belajarmu di <em>Final Log</em>.</li>
+          </ol>
+          <div style="text-align: right; margin-top: 16px;">
+            <button class="btn-arcade" style="font-size:0.75rem; padding: 12px 20px;" onclick="closeModal('guideModal'); scrollToSection('profileSection');">LANJUTKAN ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TUJUAN PEMBELAJARAN -->
+  <div id="objectivesModal" class="modal-backdrop">
+    <div class="modal-box retro-window">
+      <div class="retro-win-bar">
+        <span class="retro-win-title">TUJUAN PEMBELAJARAN.TXT</span>
+        <div class="retro-win-controls">
+          <span>_</span><span>□</span><span style="cursor:pointer" onclick="closeModal('objectivesModal')">X</span>
+        </div>
+      </div>
+      <div class="retro-win-body">
+        <div class="materi-content">
+          <h3>Target Kompetensi Player (Tujuan Pembelajaran)</h3>
+          <p>Setelah mengikuti pembelajaran melalui media ini, peserta didik diharapkan mampu:</p>
+          <ol>
+            <li>Menjelaskan pengertian fungsi dan fungsi komposisi dengan tepat.</li>
+            <li>Memahami konsep penggabungan dua fungsi atau lebih menjadi fungsi baru.</li>
+            <li>Menjelaskan notasi dan simbol fungsi komposisi.</li>
+            <li>Menentukan hasil komposisi dua fungsi menggunakan notasi (f ∘ g)(x) dan (g ∘ f)(x).</li>
+            <li>Menentukan nilai suatu fungsi komposisi untuk nilai variabel tertentu.</li>
+            <li>Menyusun rumus fungsi komposisi berdasarkan dua fungsi yang diketahui.</li>
+            <li>Menentukan fungsi penyusun jika diketahui fungsi komposisi dan salah satu fungsi pembentuknya, untuk kasus yang sederhana.</li>
+            <li>Menentukan domain fungsi komposisi dengan memperhatikan syarat domain fungsi penyusunnya.</li>
+            <li>Menganalisis perbedaan hasil komposisi (f ∘ g)(x) dan (g ∘ f)(x).</li>
+            <li>Menyelesaikan permasalahan kontekstual yang berkaitan dengan fungsi komposisi secara sistematis.</li>
+          </ol>
+          <div style="text-align: right; margin-top: 14px;">
+            <button class="btn-pixel-pink" onclick="closeModal('objectivesModal')">TUTUP JENDELA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ==================== TOP HUD BAR ==================== -->
+    <header class="top-hud">
+      <div class="hud-left font-pixel">
+        <span>★ XP: FUNGSI KOMPOSISI — <span id="hudLevelLabel">LEVEL 01</span></span>
+      </div>
+      <div class="hud-right">
+        <div class="xp-bar-wrap">
+          <!-- Pixel Heart SVG -->
+          <svg width="16" height="14" viewBox="0 0 16 14" class="pixelated">
+            <path d="M2 0h4v2h4V0h4v2h2v4h-2v2h-2v2h-2v2H6v-2H4V8H2V6H0V2h2V0z" fill="#ff3b9a"/>
+          </svg>
+          <div class="xp-track">
+            <div id="hudXpFill" class="xp-fill"></div>
+          </div>
+          <span id="hudXpText" class="font-pixel" style="font-size:0.55rem; color:#2ee673;">0 XP</span>
+        </div>
+        <span id="hudPlayerName" class="font-pixel" style="font-size:0.62rem; color:#fff;">PLAYER 01</span>
+        <button class="hud-btn" onclick="openModal('guideModal')">PETUNJUK</button>
+        <button class="hud-btn" style="background:var(--electric-blue);" onclick="scrollToSection('mapSection')">PETA LEVEL</button>
+      </div>
+    </header>
+
+    <!-- ==================== 1. HALAMAN PEMBUKA – START GAME ==================== -->
+    <section id="startSection" class="hero-section">
+      <!-- Dekorasi Awan Pixel Kiri & Kanan -->
+      <svg class="pixel-cloud" style="top: 24px; left: 6%; width: 120px;" viewBox="0 0 24 12">
+        <path d="M6 2h6v2h4v2h6v4H2V6h2V4h2V2z" fill="#7c5cff"/>
+        <path d="M6 2h6v1H6V2zm10 4h6v1h-6V6z" fill="#fdba74"/>
+      </svg>
+      <svg class="pixel-cloud" style="top: 70px; right: 7%; width: 130px; animation-delay: 1.5s;" viewBox="0 0 24 12">
+        <path d="M8 1h6v2h5v3h3v4H2V7h3V4h3V1z" fill="#3b82f6"/>
+        <path d="M8 1h6v1H8V1zm11 5h3v1h-3V6z" fill="#ff66b3"/>
+      </svg>
+
+      <!-- Kotak Utama Layar Start Game -->
+      <div class="hero-frame">
+        <div class="hero-badge font-pixel">MATHEMATICS GAME – LEVEL 01</div>
+        <h1 class="hero-title font-pixel">PETUALANGAN MATEMATIKA</h1>
+        <h2 class="hero-subtitle font-pixel">FUNGSI KOMPOSISI</h2>
+        <p style="color:#93c5fd; font-weight:700; margin-bottom:14px; font-size:0.95rem;">
+          Media Pembelajaran Interaktif Matematika SMA
+        </p>
+        <p class="hero-desc">
+          “Selamat datang, Player! Sebuah misi matematika telah menantimu. Jelajahi setiap level, pecahkan tantangan, kumpulkan XP, dan kuasai rahasia Fungsi Komposisi!”
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:center;">
+          <button class="btn-arcade" onclick="startAdventure()">
+            ▶ MULAI PETUALANGAN
+          </button>
+          <button class="btn-pixel-yellow" onclick="openModal('objectivesModal')">
+            ★ TUJUAN BELAJAR
+          </button>
+        </div>
+      </div>
+
+      <!-- Lanskap Pixel Bawah (Lampu Jalan, Karakter Player, Pohon Pixel, Kucing) -->
+      <div class="hero-ground-wrap">
+        <div class="hero-sprites-row">
+          <!-- Lampu Jalan & Karakter Player Pixel -->
+          <div style="display:flex; align-items:flex-end; gap:14px;">
+            <!-- Streetlamp SVG -->
+            <svg width="46" height="96" viewBox="0 0 16 32" class="pixelated">
+              <rect x="6" y="6" width="2" height="24" fill="#3b82f6"/>
+              <rect x="4" y="30" width="6" height="2" fill="#60a5fa"/>
+              <rect x="6" y="4" width="8" height="2" fill="#3b82f6"/>
+              <rect x="11" y="6" width="4" height="2" fill="#fde047"/>
+            </svg>
+            <!-- Karakter Siswa Pixel Art SVG -->
+            <svg width="64" height="76" viewBox="0 0 16 19" class="pixelated">
+              <!-- Rambut -->
+              <rect x="4" y="1" width="8" height="3" fill="#451a03"/>
+              <rect x="3" y="3" width="10" height="6" fill="#451a03"/>
+              <!-- Pita Pink -->
+              <rect x="10" y="2" width="3" height="2" fill="#ff3b9a"/>
+              <!-- Wajah -->
+              <rect x="5" y="4" width="6" height="5" fill="#fed7aa"/>
+              <!-- Mata -->
+              <rect x="6" y="6" width="1" height="1" fill="#181326"/>
+              <rect x="9" y="6" width="1" height="1" fill="#181326"/>
+              <!-- Baju Seragam Putih & Hijau -->
+              <rect x="4" y="9" width="8" height="4" fill="#ffffff"/>
+              <rect x="7" y="9" width="2" height="2" fill="#2ee673"/>
+              <!-- Rok/Celana Hijau -->
+              <rect x="4" y="13" width="8" height="3" fill="#16a34a"/>
+              <!-- Sepatu -->
+              <rect x="4" y="16" width="3" height="2" fill="#ffffff"/>
+              <rect x="9" y="16" width="3" height="2" fill="#ffffff"/>
+            </svg>
+          </div>
+
+          <!-- Pohon Pixel Bercahaya & Kucing Pixel -->
+          <div style="display:flex; align-items:flex-end; gap:12px;">
+            <!-- Kucing Pixel SVG -->
+            <svg width="38" height="30" viewBox="0 0 14 11" class="pixelated">
+              <rect x="2" y="2" width="1" height="2" fill="#e2e8f0"/>
+              <rect x="6" y="2" width="1" height="2" fill="#e2e8f0"/>
+              <rect x="2" y="4" width="5" height="4" fill="#f8fafc"/>
+              <rect x="6" y="6" width="5" height="3" fill="#f8fafc"/>
+              <rect x="11" y="4" width="2" height="3" fill="#38bdf8"/>
+              <rect x="3" y="5" width="1" height="1" fill="#2ee673"/>
+              <rect x="5" y="5" width="1" height="1" fill="#2ee673"/>
+              <rect x="3" y="9" width="2" height="2" fill="#cbd5e1"/>
+              <rect x="8" y="9" width="2" height="2" fill="#cbd5e1"/>
+            </svg>
+            <!-- Pohon Pixel SVG -->
+            <svg width="84" height="96" viewBox="0 0 20 24" class="pixelated">
+              <!-- Daun Biru-Hijau -->
+              <rect x="6" y="1" width="8" height="3" fill="#2ee673"/>
+              <rect x="3" y="4" width="14" height="5" fill="#10b981"/>
+              <rect x="2" y="7" width="16" height="5" fill="#06b6d4"/>
+              <rect x="5" y="12" width="10" height="2" fill="#3b82f6"/>
+              <!-- Batang -->
+              <rect x="8" y="14" width="4" height="10" fill="#78350f"/>
+              <rect x="6" y="22" width="8" height="2" fill="#78350f"/>
+            </svg>
+          </div>
+        </div>
+        <div class="pixel-grass-strip"></div>
+        <div class="pixel-brick-strip"></div>
+      </div>
+    </section>
+
+    <!-- MARQUEE DIVIDER 1 -->
+    <div class="marquee-divider">
+      <div class="marquee-track">
+        ★ PROFIL PLAYER &amp; STATUS ★ PETUALANGAN FUNGSI KOMPOSISI ★ KUMPULKAN XP &amp; ACHIEVEMENT ★ PROFIL PLAYER &amp; STATUS ★ PETUALANGAN FUNGSI KOMPOSISI ★ KUMPULKAN XP &amp; ACHIEVEMENT ★
+      </div>
+    </div>
+
+    <!-- ==================== 3. PROFIL PLAYER (ALA NINTENDO DS PINK) ==================== -->
+    <section id="profileSection" class="container">
+      <div class="profile-grid">
+        <!-- Kolom Kiri: Judul Level & Nama Player -->
+        <div class="level-callout">
+          <h2 class="font-pixel">Level<br/>01</h2>
+          <p class="sub-label font-pixel">Meet the player</p>
+          <p id="profileHeroName" class="player-display-name font-pixel">Player 01</p>
+          <div style="margin-top:18px;">
+            <button class="btn-pixel-yellow" style="width:100%; margin-bottom:10px;" onclick="openModal('guideModal')">
+              ? PETUNJUK
+            </button>
+            <button class="btn-pixel-blue" style="width:100%;" onclick="openModal('objectivesModal')">
+              ★ 10 TUJUAN
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Tengah: Konsol Lipat Pink (Handheld Console) -->
+        <div>
+          <div class="ds-console">
+            <div class="ds-top-shell">
+              <div class="ds-top-screen">
+                <!-- Bintang Dekorasi dalam Layar -->
+                <svg style="position:absolute; top:14px; left:18px;" width="20" height="20" viewBox="0 0 10 10" class="pixelated">
+                  <path d="M4 0h2v3h3v2H6v3H4V5H1V3h3V0z" fill="#fde047"/>
+                </svg>
+                <svg style="position:absolute; bottom:18px; right:20px;" width="18" height="18" viewBox="0 0 10 10" class="pixelated">
+                  <path d="M4 0h2v3h3v2H6v3H4V5H1V3h3V0z" fill="#fde047"/>
+                </svg>
+                <!-- Avatar Besar di Layar Konsol -->
+                <svg width="86" height="96" viewBox="0 0 16 18" class="pixelated">
+                  <rect x="4" y="1" width="8" height="3" fill="#451a03"/>
+                  <rect x="3" y="3" width="10" height="7" fill="#451a03"/>
+                  <rect x="10" y="2" width="3" height="2" fill="#ff3b9a"/>
+                  <rect x="5" y="4" width="6" height="6" fill="#fed7aa"/>
+                  <rect x="6" y="6" width="1" height="1" fill="#181326"/>
+                  <rect x="9" y="6" width="1" height="1" fill="#181326"/>
+                  <rect x="7" y="8" width="2" height="1" fill="#fb7185"/>
+                  <rect x="3" y="10" width="10" height="8" fill="#ffffff"/>
+                  <rect x="7" y="10" width="2" height="3" fill="#ff3b9a"/>
+                </svg>
+                <span class="font-pixel" style="font-size:0.52rem; color:#86efac; margin-top:6px;">READY TO LEARN!</span>
+              </div>
+            </div>
+            <div class="ds-hinge">
+              <span class="ds-led"></span>
+              <span class="font-pixel" style="font-size:0.45rem; color:#fff;">MATH-DS 90</span>
+              <span class="ds-led"></span>
+            </div>
+            <div class="ds-bottom-shell">
+              <div class="ds-dpad"></div>
+              <div class="ds-touch-screen">
+                <p class="font-pixel" style="font-size:0.48rem; color:#181326; margin-bottom:6px;">PROGRESS</p>
+                <p id="consoleProgressPct" class="font-pixel" style="font-size:0.85rem; color:#181326;">0%</p>
+                <p id="consoleXpVal" class="font-pixel" style="font-size:0.52rem; color:#fff; background:#181326; padding:3px; margin-top:6px;">0 XP</p>
+              </div>
+              <div class="ds-abxy">
+                <span class="ds-btn-round">X</span>
+                <span class="ds-btn-round">Y</span>
+                <span class="ds-btn-round">A</span>
+                <span class="ds-btn-round">B</span>
+              </div>
+            </div>
+          </div>
+          <div class="dashed-connector"></div>
+        </div>
+
+        <!-- Kolom Kanan: Jendela Retro Kartu Profil Player -->
+        <div class="retro-window">
+          <div class="retro-win-bar">
+            <span class="retro-win-title">PLAYER PROFILE</span>
+            <div class="retro-win-controls">
+              <span>_</span><span>□</span><span>X</span>
+            </div>
+          </div>
+          <div class="retro-win-body" style="font-size:0.9rem;">
+            <p style="font-weight:800; margin-bottom:6px;">Halo, Player!</p>
+            <label for="playerNameInput" style="display:block; font-weight:700; font-size:0.82rem; margin-bottom:4px;">
+              Nama Player:
+            </label>
+            <div style="display:flex; gap:6px; margin-bottom:12px;">
+              <input id="playerNameInput" type="text" placeholder="Ketik namamu..."
+                style="flex:1; padding:8px; border:2px solid #181326; background:#fff; font-weight:700;" />
+              <button class="btn-pixel-pink" style="padding:8px 10px; font-size:0.55rem;" onclick="savePlayerName()">SIMPAN</button>
+            </div>
+            <div style="background:#fff; border:2px solid #181326; padding:10px; line-height:1.8;">
+              <div><strong>Level Aktif:</strong> <span id="cardActiveLevel">Level 01</span></div>
+              <div><strong>XP Terkumpul:</strong> <span id="cardXp">0 XP</span></div>
+              <div><strong>Progress Belajar:</strong> <span id="cardProgress">0%</span> (0/6 Level)</div>
+              <div><strong>Status:</strong> <span id="cardStatus" style="color:#15803d; font-weight:800;">Ready to Start</span></div>
+              <div><strong>Skor Evaluasi:</strong> <span id="cardEvalScore">Belum dikerjakan</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris Jendela Bawah: Achievement & Ringkasan Misi -->
+      <div class="sub-windows-grid">
+        <!-- Jendela Achievement System -->
+        <div class="retro-window">
+          <div class="retro-win-bar">
+            <span class="retro-win-title">ACHIEVEMENTS</span>
+            <div class="retro-win-controls"><span>_</span><span>□</span><span>X</span></div>
+          </div>
+          <div class="retro-win-body">
+            <div id="achFirstStep" class="badge-item">
+              <span style="font-size:1.4rem;">🏅</span>
+              <div>
+                <strong style="display:block; font-size:0.9rem;">First Step</strong>
+                <span style="font-size:0.8rem;">Menyelesaikan Level 01 pembelajaran.</span>
+              </div>
+            </div>
+            <div id="achExplorer" class="badge-item">
+              <span style="font-size:1.4rem;">🧭</span>
+              <div>
+                <strong style="display:block; font-size:0.9rem;">Function Explorer</strong>
+                <span style="font-size:0.8rem;">Menyelesaikan seluruh 6 level materi.</span>
+              </div>
+            </div>
+            <div id="achMaster" class="badge-item">
+              <span style="font-size:1.4rem;">👑</span>
+              <div>
+                <strong style="display:block; font-size:0.9rem;">Math Master</strong>
+                <span style="font-size:0.8rem;">Memperoleh nilai evaluasi minimal 90 (SSS Rank).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jendela Training Log & Kontrol Cepat -->
+        <div class="retro-window">
+          <div class="retro-win-bar">
+            <span class="retro-win-title">TRAINING LOG</span>
+            <div class="retro-win-controls"><span>_</span><span>□</span><span>X</span></div>
+          </div>
+          <div class="retro-win-body">
+            <p style="font-size:0.92rem; margin-bottom:10px;">
+              <strong>Misi Utama:</strong> Menguasai konsep penggabungan dua fungsi atau lebih secara berurutan, menentukan rumus (f ∘ g)(x) maupun (g ∘ f)(x), mencari daerah asal (domain), serta memecahkan masalah sehari-hari.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+              <button class="btn-pixel-pink" onclick="scrollToSection('mapSection')">BUKA PETA LEVEL ▼</button>
+              <button class="btn-pixel-yellow" onclick="openLevel('eval')">LANGSUNG EVALUASI</button>
+              <button class="hud-btn" style="background:#334155;" onclick="resetAllProgress()">RESET PROGRES</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE DIVIDER 2 -->
+    <div class="marquee-divider">
+      <div class="marquee-track">
+        ★ MISSIONS &amp; LEVEL MAP ★ PILIH LEVEL PETUALANGANMU ★ PELAJARI MATERI &amp; TAKLUKKAN TANTANGAN ★ MISSIONS &amp; LEVEL MAP ★ PILIH LEVEL PETUALANGANMU ★ PELAJARI MATERI &amp; TAKLUKKAN TANTANGAN ★
+      </div>
+    </div>
+
+    <!-- ==================== 4. PETA PETUALANGAN (LEVEL MAP) ==================== -->
+    <section id="mapSection" class="container">
+      <div style="text-align:center; margin-bottom:20px;">
+        <span class="font-pixel" style="color:var(--electric-green); font-size:0.72rem;">WORLD 01 — ALGEBRA REALM</span>
+        <h2 class="font-pixel" style="font-size:clamp(1rem, 2.5vw, 1.5rem); color:#fff; margin-top:8px; text-shadow:3px 3px 0 var(--hot-pink);">
+          PETA PETUALANGAN LEVEL
+        </h2>
+        <p style="color:#cbd5e1; max-width:650px; margin:8px auto 0; font-size:0.95rem;">
+          Klik kartu level mana saja untuk membuka materi dan misi. Kamu bebas mengulang materi kapan pun!
+        </p>
+      </div>
+
+      <!-- Progress Bar Keseluruhan -->
+      <div style="max-width:640px; margin:0 auto 20px; background:#141428; border:3px solid var(--bright-yellow); padding:10px 14px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.62rem; margin-bottom:6px;" class="font-pixel">
+          <span style="color:var(--bright-yellow);">PROGRES MATERI</span>
+          <span id="mapProgressLabel" style="color:var(--electric-green);">0 / 6 SELESAI (0%)</span>
+        </div>
+        <div style="height:16px; background:#07070c; border:2px solid #fff;">
+          <div id="mapProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg, var(--hot-pink), var(--electric-green)); transition:width 0.4s;"></div>
+        </div>
+      </div>
+
+      <!-- Grid 8 Kartu Portal Level -->
+      <div id="levelMapGrid" class="map-grid"></div>
+    </section>
+
+    <!-- ==================== 5, 6, 7. WORKSPACE UTAMA (MATERI / EVALUASI / REFLEKSI) ==================== -->
+    <section id="workspaceSection" class="container" style="padding-top:10px;">
+      <div id="workspaceWindow" class="retro-window">
+        <div class="retro-win-bar">
+          <span id="workspaceWinTitle" class="retro-win-title">LEVEL 01 – MENGENAL FUNGSI DAN KOMPOSISI</span>
+          <div class="retro-win-controls">
+            <span>_</span><span>□</span><span>X</span>
+          </div>
+        </div>
+        <div class="retro-win-body">
+          <!-- Navigasi Cepat Antar Level di dalam Jendela -->
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;" id="quickLevelTabs"></div>
+
+          <!-- Konten Dinamis Level / Evaluasi / Refleksi -->
+          <div id="workspaceContent" class="materi-content"></div>
+
+          <!-- Tombol Navigasi Bawah -->
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:18px;">
+            <button id="prevLevelBtn" class="btn-pixel-blue" onclick="navigateStep(-1)">◀ LEVEL SEBELUMNYA</button>
+            <button class="btn-pixel-yellow" onclick="scrollToSection('mapSection')">▲ KEMBALI KE PETA</button>
+            <button id="nextLevelBtn" class="btn-pixel-pink" onclick="navigateStep(1)">LEVEL BERIKUTNYA ▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dekorasi Bawah Sebelum Footer (Koin, Tanaman Pixel, Pintu Portal) -->
+    <div style="max-width:1040px; margin:20px auto 0; padding:0 20px; display:flex; justify-content:space-between; align-items:flex-end;">
+      <div style="display:flex; gap:14px; align-items:flex-end;">
+        <!-- Koin Emas Pixel -->
+        <svg width="24" height="24" viewBox="0 0 12 12" class="pixelated">
+          <rect x="3" y="1" width="6" height="10" fill="#facc15"/>
+          <rect x="2" y="3" width="8" height="6" fill="#facc15"/>
+          <rect x="5" y="3" width="2" height="6" fill="#fef08a"/>
+        </svg>
+        <svg width="24" height="24" viewBox="0 0 12 12" class="pixelated">
+          <rect x="3" y="1" width="6" height="10" fill="#facc15"/>
+          <rect x="2" y="3" width="8" height="6" fill="#facc15"/>
+          <rect x="5" y="3" width="2" height="6" fill="#fef08a"/>
+        </svg>
+      </div>
+      <!-- Pipa & Rintangan Kecil Pixel -->
+      <svg width="42" height="48" viewBox="0 0 14 16" class="pixelated">
+        <rect x="4" y="1" width="6" height="4" fill="#ef4444"/>
+        <rect x="5" y="2" width="1" height="1" fill="#fff"/>
+        <rect x="8" y="2" width="1" height="1" fill="#fff"/>
+        <rect x="2" y="6" width="10" height="3" fill="#2ee673"/>
+        <rect x="3" y="9" width="8" height="7" fill="#16a34a"/>
+      </svg>
+      <!-- Pintu Portal Kayu Pixel -->
+      <svg width="56" height="68" viewBox="0 0 16 20" class="pixelated">
+        <rect x="2" y="0" width="12" height="20" fill="#94a3b8"/>
+        <rect x="4" y="2" width="8" height="18" fill="#b45309"/>
+        <rect x="7" y="2" width="1" height="18" fill="#78350f"/>
+        <rect x="10" y="10" width="2" height="2" fill="#fde047"/>
+      </svg>
+    </div>
+    <div class="pixel-grass-strip"></div>
+    <footer style="background:#07070c; border-top:4px solid var(--electric-blue); padding:20px 16px; text-align:center;">
+      <p class="font-pixel" style="font-size:0.6rem; color:var(--bright-yellow);">
+        PETUALANGAN MATEMATIKA: FUNGSI KOMPOSISI — MEDIA PEMBELAJARAN INTERAKTIF SMA
+      </p>
+      <p style="font-size:0.82rem; color:#94a3b8; margin-top:6px;">
+        Belajar Matematika Seru dengan Gaya Retro Arcade 90-an
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    /* ==================== STARFIELD ANIMATION ==================== */
+    (function initStars() {
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = [];
+        const count = Math.floor((canvas.width * canvas.height) / 9500);
+        const colors = ['#ffffff', '#fde047', '#93c5fd', '#ff66b3', '#86efac'];
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.floor(Math.random() * canvas.width),
+            y: Math.floor(Math.random() * canvas.height),
+            size: Math.random() > 0.78 ? 3 : 2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: Math.random(),
+            speed: 0.01 + Math.random() * 0.02
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          s.alpha += s.speed;
+          if (s.alpha > 1 || s.alpha < 0.15) s.speed *= -1;
+          ctx.globalAlpha = Math.max(0.15, Math.min(1, s.alpha));
+          ctx.fillStyle = s.color;
+          ctx.fillRect(s.x, s.y, s.size, s.size);
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+
+    /* ==================== STATE & LOCALSTORAGE ==================== */
+    const STORAGE_KEY = 'mpi_fungsi_komposisi_v1';
+
+    const defaultState = {
+      playerName: 'Player 01',
+      activeStep: 'L1',
+      completedLevels: [], // ['L1', 'L2', ...]
+      miniQuizSolved: [],  // ['L1', ...]
+      xp: 0,
+      evalScore: null,
+      evalResult: null,
+      reflection: null
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // abaikan jika storage penuh
+      }
+      updateUIState();
+    }
+
+    function addXP(amount, reasonText) {
+      state.xp += amount;
+      saveState();
+      showToast(`+${amount} XP! ${reasonText || ''}`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('xpToast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    /* ==================== LEVEL DEFINITIONS ==================== */
+    const LEVELS = [
+      { id: 'L1', short: 'LEVEL 01', title: 'Mengenal Fungsi dan Komposisi', icon: '🌱' },
+      { id: 'L2', short: 'LEVEL 02', title: 'Notasi dan Konsep Fungsi Komposisi', icon: '🔮' },
+      { id: 'L3', short: 'LEVEL 03', title: 'Menentukan Hasil Komposisi Fungsi', icon: '⚡' },
+      { id: 'L4', short: 'LEVEL 04', title: 'Nilai Fungsi Komposisi', icon: '🎯' },
+      { id: 'L5', short: 'LEVEL 05', title: 'Fungsi Penyusun dan Domain', icon: '🛡️' },
+      { id: 'L6', short: 'LEVEL 06', title: 'Penerapan Fungsi Komposisi', icon: '🏪' },
+      { id: 'eval', short: 'FINAL MISSION', title: 'Evaluasi Akhir (10 Soal)', icon: '🏆' },
+      { id: 'ref', short: 'FINAL LOG', title: 'Refleksi Pembelajaran', icon: '📜' }
+    ];
+
+    /* ==================== MINI QUIZ DATA PER LEVEL ==================== */
+    const MINI_QUIZZES = {
+      L1: {
+        question: 'Jika diketahui f(x) = 3x − 2 dan g(x) = x + 4, pada komposisi (f ∘ g)(x), fungsi manakah yang bekerja lebih dulu memproses input x?',
+        options: [
+          'Fungsi f(x) dikerjakan lebih dulu, lalu hasilnya dimasukkan ke fungsi g(x)',
+          'Fungsi g(x) dikerjakan lebih dulu, lalu hasilnya dimasukkan ke fungsi f(x)',
+          'Kedua fungsi dikerjakan bersamaan tanpa memperhatikan urutan'
+        ],
+        correct: 1,
+        hint: 'Perhatikan posisinya: pada (f ∘ g)(x) = f(g(x)), fungsi di sebelah kanan (g) selalu bekerja lebih dulu.'
+      },
+      L2: {
+        question: 'Manakah pernyataan yang BENAR mengenai sifat-sifat fungsi komposisi?',
+        options: [
+          'Hasil (f ∘ g)(x) selalu sama dengan (g ∘ f)(x) karena bersifat komutatif',
+          'Jika I(x) = x adalah fungsi identitas, maka berlaku (f ∘ I)(x) = f(x)',
+          'Mengubah pengelompokan tanda kurung pada (f ∘ (g ∘ h))(x) akan mengubah hasil akhirnya'
+        ],
+        correct: 1,
+        hint: 'Fungsi identitas I(x) = x memetakan setiap nilai ke dirinya sendiri, sehingga tidak mengubah fungsi asal.'
+      },
+      L3: {
+        question: 'Diketahui f(x) = 2x + 3 dan g(x) = x − 1. Berapakah hasil dari (f ∘ g)(x)?',
+        options: [
+          '2x + 1',
+          '2x + 2',
+          '2x − 1'
+        ],
+        correct: 0,
+        hint: 'Masukkan rumus g(x) = x − 1 menggantikan x pada f(x): 2(x − 1) + 3 = 2x − 2 + 3.'
+      },
+      L4: {
+        question: 'Diketahui f(x) = 2x + 1 dan g(x) = x² − 3. Nilai dari (f ∘ g)(2) adalah ...',
+        options: [
+          '1',
+          '3',
+          '22'
+        ],
+        correct: 1,
+        hint: 'Hitung g(2) = 2² − 3 = 1 lebih dulu, lalu masukkan angka 1 tersebut ke dalam f(1).'
+      },
+      L5: {
+        question: 'Diketahui f(x) = 1/x dan g(x) = x + 2. Nilai x yang TIDAK diperbolehkan pada domain (f ∘ g)(x) adalah ...',
+        options: [
+          'x = 0',
+          'x = 2',
+          'x = −2'
+        ],
+        correct: 2,
+        hint: 'Pada pecahan 1/(x + 2), penyebut tidak boleh bernilai nol (x + 2 ≠ 0), sehingga x ≠ −2.'
+      },
+      L6: {
+        question: 'Sebuah barang seharga x mendapat diskon 20% dengan rumus g(x) = 0,8x, lalu dikenakan pajak 10% dengan rumus f(x) = 1,1x. Rumus harga akhir yang harus dibayar adalah ...',
+        options: [
+          '0,88x',
+          '0,90x',
+          '1,88x'
+        ],
+        correct: 0,
+        hint: 'Pajak dihitung setelah diskon: (f ∘ g)(x) = f(0,8x) = 1,1 × 0,8x.'
+      }
+    };
+
+    /* ==================== NAVIGATION & MODAL HELPERS ==================== */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      renderMath();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function startAdventure() {
+      openModal('guideModal');
+    }
+
+    function savePlayerName() {
+      const val = document.getElementById('playerNameInput').value.trim();
+      if (!val) {
+        showToast('ISI NAMA PLAYER DULU!');
+        return;
+      }
+      state.playerName = val;
+      saveState();
+      showToast(`SELAMAT DATANG, ${val.toUpperCase()}!`);
+    }
+
+    function resetAllProgress() {
+      // Menggunakan konfirmasi khusus dalam tombol dua langkah tanpa window.confirm
+      const btn = event.target;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'KLIK LAGI UNTUK RESET!';
+        btn.style.background = '#dc2626';
+        setTimeout(() => {
+          btn.dataset.armed = 'false';
+          btn.textContent = 'RESET PROGRES';
+          btn.style.background = '#334155';
+        }, 3000);
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      state = { ...defaultState };
+      saveState();
+      openLevel('L1');
+      showToast('PROGRES BERHASIL DIRESET!');
+    }
+
+    /* ==================== RENDER UI & MAP ==================== */
+    function updateUIState() {
+      const completedCount = state.completedLevels.length;
+      const pct = Math.round((completedCount / 6) * 100);
+      const activeObj = LEVELS.find(l => l.id === state.activeStep) || LEVELS[0];
+
+      // HUD Atas
+      document.getElementById('hudLevelLabel').textContent = activeObj.short;
+      document.getElementById('hudXpText').textContent = `${state.xp} XP`;
+      document.getElementById('hudPlayerName').textContent = state.playerName.toUpperCase();
+      const xpPct = Math.min(100, Math.round((state.xp / 250) * 100));
+      document.getElementById('hudXpFill').style.width = `${xpPct}%`;
+
+      // Profil Player & Konsol
+      document.getElementById('profileHeroName').textContent = state.playerName;
+      document.getElementById('playerNameInput').value = state.playerName === 'Player 01' ? '' : state.playerName;
+      document.getElementById('consoleProgressPct').textContent = `${pct}%`;
+      document.getElementById('consoleXpVal').textContent = `${state.xp} XP`;
+      document.getElementById('cardActiveLevel').textContent = `${activeObj.short} – ${activeObj.title}`;
+      document.getElementById('cardXp').textContent = `${state.xp} XP`;
+      document.getElementById('cardProgress').textContent = `${pct}% (${completedCount}/6 Level)`;
+
+      let statusText = 'Ready to Start';
+      if (completedCount === 6 && state.evalScore !== null) {
+        statusText = 'Quest Completed ★';
+      } else if (completedCount > 0 || state.xp > 0) {
+        statusText = 'In Progress';
+      }
+      document.getElementById('cardStatus').textContent = statusText;
+      document.getElementById('cardEvalScore').textContent =
+        state.evalScore !== null ? `${state.evalScore} / 100` : 'Belum dikerjakan';
+
+      // Progress Bar Peta
+      document.getElementById('mapProgressLabel').textContent = `${completedCount} / 6 SELESAI (${pct}%)`;
+      document.getElementById('mapProgressBar').style.width = `${pct}%`;
+
+      // Achievements
+      if (state.completedLevels.includes('L1')) {
+        document.getElementById('achFirstStep').classList.add('unlocked');
+      } else {
+        document.getElementById('achFirstStep').classList.remove('unlocked');
+      }
+
+      if (completedCount >= 6) {
+        document.getElementById('achExplorer').classList.add('unlocked');
+      } else {
+        document.getElementById('achExplorer').classList.remove('unlocked');
+      }
+
+      if (state.evalScore !== null && state.evalScore >= 90) {
+        document.getElementById('achMaster').classList.add('unlocked');
+      } else {
+        document.getElementById('achMaster').classList.remove('unlocked');
+      }
+
+      renderMapGrid();
+      renderQuickTabs();
+    }
+
+    function renderMapGrid() {
+      const grid = document.getElementById('levelMapGrid');
+      grid.innerHTML = LEVELS.map(lvl => {
+        const isDone =
+          state.completedLevels.includes(lvl.id) ||
+          (lvl.id === 'eval' && state.evalScore !== null) ||
+          (lvl.id === 'ref' && state.reflection !== null);
+        const isActive = state.activeStep === lvl.id;
+
+        return `
+          <div class="level-node ${isDone ? 'completed-node' : ''} ${isActive ? 'active-node' : ''}"
+               onclick="openLevel('${lvl.id}', true)">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="node-tag">${lvl.short}</span>
+              <span style="font-size:1.25rem;">${lvl.icon}</span>
+            </div>
+            <div style="font-weight:800; font-size:0.96rem; color:#fff;">
+              ${lvl.title}
+            </div>
+            <div style="font-size:0.78rem; color:${isDone ? '#2ee673' : '#94a3b8'}; font-weight:700;">
+              ${isDone ? '✓ SELESAI' : '▶ KLIK UNTUK BUKA'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderQuickTabs() {
+      const tabs = document.getElementById('quickLevelTabs');
+      tabs.innerHTML = LEVELS.map(lvl => {
+        const active = state.activeStep === lvl.id;
+        return `
+          <button onclick="openLevel('${lvl.id}')"
+            style="padding:6px 10px; font-family:'Press Start 2P',monospace; font-size:0.52rem; cursor:pointer;
+            border:2px solid #181326; background:${active ? '#ff3b9a' : '#fff'}; color:${active ? '#fff' : '#181326'};">
+            ${lvl.short}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function navigateStep(delta) {
+      const idx = LEVELS.findIndex(l => l.id === state.activeStep);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < LEVELS.length) {
+        openLevel(LEVELS[nextIdx].id, true);
+      }
+    }
+
+    /* ==================== CONTENT BUILDERS PER LEVEL ==================== */
+    function renderMiniQuizBlock(levelId) {
+      const q = MINI_QUIZZES[levelId];
+      if (!q) return '';
+      const isLevelDone = state.completedLevels.includes(levelId);
+
+      return `
+        <div style="margin-top:24px; border:3px solid #181326; background:#f3e8ff; padding:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="font-pixel" style="font-size:0.65rem; color:#6b21a8;">⚔️ MISI CEK PEMAHAMAN (${levelId})</span>
+            <span style="font-size:0.8rem; font-weight:800; color:#15803d;">Hadiah: +15 XP</span>
+          </div>
+          <p style="font-weight:700; margin-bottom:12px;">${q.question}</p>
+          <div>
+            ${q.options.map((opt, idx) => `
+              <label class="quiz-option">
+                <input type="radio" name="mini_${levelId}" value="${idx}" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <button class="btn-pixel-pink" onclick="checkMiniQuiz('${levelId}')">PERIKSA JAWABAN</button>
+            <button class="btn-arcade" style="font-size:0.62rem; padding:10px 14px;" onclick="completeLevel('${levelId}')">
+              ${isLevelDone ? '✓ LEVEL SUDAH SELESAI' : '✓ TANDAI LEVEL SELESAI (+20 XP)'}
+            </button>
+          </div>
+          <div id="miniFeedback_${levelId}" class="feedback-banner"></div>
+        </div>
+      `;
+    }
+
+    function checkMiniQuiz(levelId) {
+      const q = MINI_QUIZZES[levelId];
+      const selected = document.querySelector(`input[name="mini_${levelId}"]:checked`);
+      const fb = document.getElementById(`miniFeedback_${levelId}`);
+
+      if (!selected) {
+        fb.className = 'feedback-banner error';
+        fb.textContent = 'Pilih salah satu jawaban terlebih dahulu ya, Player!';
+        return;
+      }
+
+      const ans = parseInt(selected.value, 10);
+      if (ans === q.correct) {
+        fb.className = 'feedback-banner success';
+        if (!state.miniQuizSolved.includes(levelId)) {
+          state.miniQuizSolved.push(levelId);
+          addXP(15, 'Jawaban Mini Quiz Benar!');
+          fb.innerHTML = 'BENAR! Kamu mendapatkan +15 XP! 🎉';
+        } else {
+          fb.innerHTML = 'BENAR! Kamu sudah menguasai tantangan di level ini. 🎉';
+        }
+      } else {
+        fb.className = 'feedback-banner error';
+        fb.innerHTML = `BELUM TEPAT! Coba pelajari kembali petunjuknya.<br/><small>Petunjuk: ${q.hint}</small>`;
+        renderMath();
+      }
+    }
+
+    function completeLevel(levelId) {
+      if (!state.completedLevels.includes(levelId)) {
+        state.completedLevels.push(levelId);
+        addXP(20, `${levelId} Selesai!`);
+        openLevel(levelId, false);
+      } else {
+        showToast('Level ini sudah selesai!');
+      }
+    }
+
+    function getLevelHTML(id) {
+      switch (id) {
+        case 'L1':
+          return `
+            <h3>A. Pengertian Fungsi</h3>
+            <p><strong>Fungsi</strong> (atau pemetaan) adalah suatu relasi khusus yang memasangkan setiap anggota daerah asal (<strong>domain</strong>) dengan <strong>tepat satu</strong> anggota daerah kawan (<strong>kodomain</strong>). Artinya, setiap satu nilai masukan (<em>input</em>) hanya boleh menghasilkan satu nilai keluaran (<em>output</em>).</p>
+            <div class="concept-box">
+              <strong>Tiga Istilah Utama dalam Fungsi:</strong>
+              <ul style="margin-top:6px; margin-bottom:0;">
+                <li><strong>Domain (Daerah Asal):</strong> Himpunan semua nilai masukan (x) yang boleh dimasukkan ke dalam fungsi agar hasilnya terdefinisi.</li>
+                <li><strong>Kodomain (Daerah Kawan):</strong> Himpunan daerah tujuan yang memuat semua kemungkinan nilai keluaran.</li>
+                <li><strong>Range (Daerah Hasil):</strong> Himpunan nilai keluaran yang benar-benar dihasilkan setelah semua nilai domain diproses oleh fungsi.</li>
+              </ul>
+            </div>
+
+            <div class="example-box">
+              <div class="example-title">📌 Contoh Perhitungan Nilai Fungsi</div>
+              <p>Diketahui fungsi f(x) = 2x + 3. Jika kita masukkan nilai input x = 2, maka:</p>
+              <p style="font-weight:700; padding-left:12px;">
+                f(2) = 2(2) + 3<br/>
+                f(2) = 4 + 3 = 7
+              </p>
+              <p style="margin-bottom:0;">Jadi, nilai keluaran (output) fungsi ketika x = 2 adalah <strong>7</strong>.</p>
+            </div>
+
+            <h3>B. Pengertian Fungsi Komposisi</h3>
+            <p><strong>Fungsi komposisi</strong> adalah penggabungan dua fungsi atau lebih secara berurutan sehingga membentuk sebuah fungsi baru. Dalam proses ini, hasil keluaran dari fungsi pertama langsung dijadikan bahan masukan (<em>input</em>) bagi fungsi kedua.</p>
+            <p>Misalnya terdapat dua fungsi, yaitu f(x) dan g(x). Komposisi fungsi f terhadap g berarti memasukkan hasil perhitungan fungsi g(x) ke dalam aturan fungsi f.</p>
+
+            <div class="flow-diagram">
+              <div class="flow-step">Input x</div>
+              <span class="flow-arrow">▶</span>
+              <div class="flow-step" style="border-color:#2ee673;">Mesin Fungsi g</div>
+              <span class="flow-arrow">▶</span>
+              <div class="flow-step">Hasil g(x)</div>
+              <span class="flow-arrow">▶</span>
+              <div class="flow-step" style="border-color:#ff3b9a;">Mesin Fungsi f</div>
+              <span class="flow-arrow">▶</span>
+              <div class="flow-step" style="background:#3b0764;">Hasil f(g(x))</div>
+            </div>
+
+            <div class="concept-box">
+              <strong>Aturan Penting Urutan Pengerjaan:</strong><br/>
+              Pada penulisan (f ∘ g)(x) = f(g(x)), fungsi yang dikerjakan terlebih dahulu adalah fungsi yang berada di <strong>sebelah kanan</strong> (yaitu fungsi g), baru kemudian hasilnya diproses oleh fungsi yang berada di sebelah kiri (yaitu fungsi f).
+            </div>
+
+            <!-- Interactive Function Machine -->
+            <div class="machine-panel">
+              <div class="font-pixel" style="font-size:0.68rem; color:var(--electric-green); margin-bottom:6px;">
+                ⚙️ SIMULASI INTERAKTIF: MESIN FUNGSI KOMPOSISI
+              </div>
+              <p style="font-size:0.88rem; color:#cbd5e1;">
+                Ubah angka input x atau pilih pasangan rumus fungsi untuk melihat bagaimana angka diproses secara berurutan dari fungsi pertama ke fungsi kedua!
+              </p>
+              <div class="machine-controls">
+                <div>
+                  <label style="font-size:0.78rem; display:block; color:#fde047;">Input x:</label>
+                  <input id="fmInputX" type="number" value="2" class="machine-input" oninput="updateFunctionMachine()" />
+                </div>
+                <div>
+                  <label style="font-size:0.78rem; display:block; color:#fde047;">Pilih Pasangan Fungsi:</label>
+                  <select id="fmPreset" class="machine-select" onchange="updateFunctionMachine()">
+                    <option value="0">g(x) = x + 3  lalu  f(x) = 2x</option>
+                    <option value="1">g(x) = x − 1  lalu  f(x) = 2x + 3</option>
+                    <option value="2">g(x) = x² − 3  lalu  f(x) = 2x + 1</option>
+                  </select>
+                </div>
+                <button class="btn-pixel-yellow" style="margin-top:16px;" onclick="animateMachinePulse()">▶ JALANKAN MESIN</button>
+              </div>
+              <div id="fmPipeline" class="machine-pipeline"></div>
+            </div>
+
+            ${renderMiniQuizBlock('L1')}
+          `;
+
+        case 'L2':
+          return `
+            <h3>A. Notasi Fungsi Komposisi</h3>
+            <p>Operasi komposisi fungsi dilambangkan dengan simbol bundaran kecil <strong>“∘”</strong> yang dibaca <strong>“komposisi”</strong> atau <strong>“bundaran”</strong>:</p>
+            <div class="concept-box">
+              <ul style="margin-bottom:0;">
+                <li><strong>(f ∘ g)(x) = f(g(x))</strong> &rarr; Dibaca: <em>“fungsi f bundaran g dari x”</em> (atau <em>“fungsi f komposisi g dari x”</em>).</li>
+                <li><strong>(g ∘ f)(x) = g(f(x))</strong> &rarr; Dibaca: <em>“fungsi g bundaran f dari x”</em> (atau <em>“fungsi g komposisi f dari x”</em>).</li>
+              </ul>
+            </div>
+
+            <h3>B. Cara Memahami Urutan Komposisi</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin:12px 0;">
+              <div class="example-box" style="margin:0;">
+                <div class="example-title">1. Bentuk (f ∘ g)(x) = f(g(x))</div>
+                <ol style="margin-bottom:0;">
+                  <li>Kerjakan fungsi <strong>g(x)</strong> terlebih dahulu karena posisinya di dalam/kanan.</li>
+                  <li>Masukkan hasil <strong>g(x)</strong> menggantikan setiap variabel x pada fungsi <strong>f</strong>.</li>
+                  <li>Sederhanakan bentuk aljabar yang terbentuk.</li>
+                </ol>
+              </div>
+              <div class="example-box" style="margin:0; background:#eef2ff; border-color:#4f46e5;">
+                <div class="example-title" style="color:#3730a3;">2. Bentuk (g ∘ f)(x) = g(f(x))</div>
+                <ol style="margin-bottom:0;">
+                  <li>Kerjakan fungsi <strong>f(x)</strong> terlebih dahulu karena posisinya di dalam/kanan.</li>
+                  <li>Masukkan hasil <strong>f(x)</strong> menggantikan setiap variabel x pada fungsi <strong>g</strong>.</li>
+                  <li>Sederhanakan bentuk aljabar yang terbentuk.</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Interactive Composition Order Comparator -->
+            <div class="machine-panel">
+              <div class="font-pixel" style="font-size:0.66rem; color:var(--bright-yellow); margin-bottom:8px;">
+                🔀 PERBANDINGAN URUTAN KOMPOSISI
+              </div>
+              <p style="font-size:0.88rem; color:#e2e8f0;">
+                Misalkan f(x) = 2x + 3 dan g(x) = x − 1. Klik tombol di bawah untuk membandingkan langkah kerja (f ∘ g)(x) dengan (g ∘ f)(x):
+              </p>
+              <div style="display:flex; gap:10px; margin:12px 0;">
+                <button id="btnOrderFG" class="btn-pixel-pink" onclick="setOrderMode('fg')">f ∘ g</button>
+                <button id="btnOrderGF" class="btn-pixel-blue" onclick="setOrderMode('gf')">g ∘ f</button>
+              </div>
+              <div id="orderDisplayBox" style="background:#07070c; border:2px solid var(--neon-pink); padding:14px;"></div>
+            </div>
+
+            <h3>C. Sifat-Sifat Fungsi Komposisi</h3>
+            <ol>
+              <li>
+                <strong>Tidak Komutatif:</strong> Pada umumnya, menukar urutan fungsi akan mengubah hasil akhirnya, sehingga:
+                <div style="font-weight:700; margin:4px 0;">(f ∘ g)(x) ≠ (g ∘ f)(x)</div>
+                <em>Contoh:</em> Jika f(x) = x + 2 dan g(x) = 3x, maka (f ∘ g)(x) = 3x + 2, sedangkan (g ∘ f)(x) = 3(x + 2) = 3x + 6. Keduanya menghasilkan rumus yang berbeda.
+              </li>
+              <li>
+                <strong>Bersifat Asosiatif:</strong> Jika ada tiga fungsi yang dikomposisikan, pengelompokan tanda kurung tidak mengubah hasil akhir selama urutan fungsinya tetap:
+                <div style="font-weight:700; margin:4px 0;">(f ∘ (g ∘ h))(x) = ((f ∘ g) ∘ h)(x)</div>
+                <em>Contoh:</em> Jika f(x) = x + 1, g(x) = 2x, dan h(x) = x − 3, baik dikerjakan dari (g ∘ h) dulu maupun (f ∘ g) dulu, hasil akhirnya sama-sama 2x − 5.
+              </li>
+              <li>
+                <strong>Memiliki Fungsi Identitas:</strong> Terdapat fungsi identitas I(x) = x yang apabila dikomposisikan dengan fungsi apa pun tidak mengubah fungsi tersebut:
+                <div style="font-weight:700; margin:4px 0;">(f ∘ I)(x) = (I ∘ f)(x) = f(x)</div>
+                <em>Contoh:</em> Jika f(x) = 5x − 4 dan I(x) = x, maka (f ∘ I)(x) = f(I(x)) = f(x) = 5x − 4.
+              </li>
+            </ol>
+
+            ${renderMiniQuizBlock('L2')}
+          `;
+
+        case 'L3':
+          return `
+            <h3>A. Rumus Dasar Komposisi Fungsi</h3>
+            <div class="concept-box" style="font-weight:700; font-size:1.05rem;">
+              (f ∘ g)(x) = f(g(x)) &nbsp;&nbsp;&nbsp;dan&nbsp;&nbsp;&nbsp; (g ∘ f)(x) = g(f(x))
+            </div>
+
+            <!-- Formula Cards Interaktif -->
+            <p style="font-size:0.88rem; font-weight:700; color:#6b21a8;">Klik kartu rumus di bawah untuk membuka atau menutup catatan cepat:</p>
+            <div class="formula-cards-grid">
+              <div class="formula-card" onclick="this.classList.toggle('open')">
+                <div class="font-pixel" style="font-size:0.6rem; color:#2ee673;">KARTU 01: (f ∘ g)(x) ▼</div>
+                <div class="formula-card-body">Ganti setiap huruf x pada rumus f(x) dengan seluruh rumus g(x).</div>
+              </div>
+              <div class="formula-card" onclick="this.classList.toggle('open')">
+                <div class="font-pixel" style="font-size:0.6rem; color:#fde047;">KARTU 02: (g ∘ f)(x) ▼</div>
+                <div class="formula-card-body">Ganti setiap huruf x pada rumus g(x) dengan seluruh rumus f(x).</div>
+              </div>
+              <div class="formula-card" onclick="this.classList.toggle('open')">
+                <div class="font-pixel" style="font-size:0.6rem; color:#ff66b3;">KARTU 03: KUADRAT ▼</div>
+                <div class="formula-card-body">Ingat penjabaran bentuk kuadrat: (ax − b)² = a²x² − 2abx + b².</div>
+              </div>
+            </div>
+
+            <h3>B. Langkah-Langkah Menentukan Rumus Komposisi</h3>
+            <ol>
+              <li>Identifikasi rumus fungsi-fungsi yang diketahui pada soal.</li>
+              <li>Perhatikan notasi yang ditanyakan untuk menentukan fungsi mana yang dikerjakan terlebih dahulu (yang berada di sebelah kanan).</li>
+              <li>Substitusikan (masukkan) rumus fungsi pertama menggantikan variabel x pada fungsi kedua.</li>
+              <li>Sederhanakan bentuk aljabarnya dengan mengalikan suku dalam kurung lalu menjumlahkan suku-suku yang sejenis.</li>
+              <li>Tuliskan kesimpulan rumus akhirnya dengan jelas.</li>
+            </ol>
+
+            <h3>C. Contoh Soal 1</h3>
+            <div class="example-box">
+              <div class="example-title">Soal:</div>
+              <p>Diketahui f(x) = 2x + 3 dan g(x) = x − 1. Tentukan (f ∘ g)(x)!</p>
+              <div class="example-title">Pembahasan:</div>
+              <p style="padding-left:12px; line-height:1.9;">
+                (f ∘ g)(x) = f(g(x))<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= f(x − 1) <em>(substitusi g(x) = x − 1 ke dalam fungsi f)</em><br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 2(x − 1) + 3<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 2x − 2 + 3<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 2x + 1
+              </p>
+              <p style="margin-bottom:0;">Jadi, <strong>(f ∘ g)(x) = 2x + 1</strong>.</p>
+            </div>
+
+            <h3>D. Contoh Soal 2</h3>
+            <div class="example-box">
+              <div class="example-title">Soal:</div>
+              <p>Dengan fungsi yang sama (f(x) = 2x + 3 dan g(x) = x − 1), tentukan (g ∘ f)(x)!</p>
+              <div class="example-title">Pembahasan:</div>
+              <p style="padding-left:12px; line-height:1.9;">
+                (g ∘ f)(x) = g(f(x))<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= g(2x + 3) <em>(substitusi f(x) = 2x + 3 ke dalam fungsi g)</em><br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (2x + 3) − 1<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 2x + 2
+              </p>
+              <p style="margin-bottom:0;">
+                Jadi, <strong>(g ∘ f)(x) = 2x + 2</strong>.<br/>
+                <em>Kesimpulan:</em> Terlihat bahwa hasil (f ∘ g)(x) = 2x + 1 berbeda dengan (g ∘ f)(x) = 2x + 2 karena urutan penggabungan fungsinya berbeda.
+              </p>
+            </div>
+
+            <h3>E. Contoh Soal 3 – Melibatkan Fungsi Kuadrat</h3>
+            <div class="example-box">
+              <div class="example-title">Soal:</div>
+              <p>Diketahui f(x) = x² + 2 dan g(x) = 3x − 1. Tentukan (f ∘ g)(x)!</p>
+              <div class="example-title">Pembahasan:</div>
+              <p style="padding-left:12px; line-height:1.9;">
+                (f ∘ g)(x) = f(g(x))<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= f(3x − 1)<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (3x − 1)² + 2<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (9x² − 6x + 1) + 2<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 9x² − 6x + 3
+              </p>
+              <p style="margin-bottom:0;">Jadi, <strong>(f ∘ g)(x) = 9x² − 6x + 3</strong>.</p>
+            </div>
+
+            ${renderMiniQuizBlock('L3')}
+          `;
+
+        case 'L4':
+          return `
+            <h3>A. Konsep Menentukan Nilai Fungsi Komposisi</h3>
+            <p>Untuk menghitung nilai suatu fungsi komposisi pada angka tertentu (misalnya (f ∘ g)(a)), ada dua cara yang dapat dipilih:</p>
+            <div class="concept-box">
+              <ol style="margin-bottom:0;">
+                <li><strong>Substitusi Bertahap (Cara Tercepat):</strong> Hitung nilai g(a) terlebih dahulu hingga mendapat sebuah angka, lalu masukkan angka hasil tersebut ke dalam fungsi f.</li>
+                <li><strong>Mencari Rumus Komposisi Lebih Dulu:</strong> Susun rumus (f ∘ g)(x) terlebih dahulu, kemudian ganti variabel x dengan angka a.</li>
+              </ol>
+            </div>
+
+            <h3>B. Contoh Soal</h3>
+            <div class="example-box">
+              <div class="example-title">Soal:</div>
+              <p>Diketahui f(x) = 2x + 1 dan g(x) = x² − 3. Tentukan nilai (f ∘ g)(2)!</p>
+              <div class="example-title">Pembahasan:</div>
+              <p>Gunakan definisi (f ∘ g)(2) = f(g(2)):</p>
+              <p><strong>Langkah 1:</strong> Hitung nilai g(2) lebih dulu dengan mengganti x = 2 pada fungsi g:<br/>
+              <span style="padding-left:12px; display:inline-block;">g(2) = 2² − 3 = 4 − 3 = 1</span></p>
+              <p><strong>Langkah 2:</strong> Masukkan angka hasil tersebut (1) ke dalam fungsi f:<br/>
+              <span style="padding-left:12px; display:inline-block;">f(1) = 2(1) + 1 = 2 + 1 = 3</span></p>
+              <p style="margin-bottom:0;">Jadi, nilai dari <strong>(f ∘ g)(2) = 3</strong>.</p>
+            </div>
+
+            <h3>C. Contoh Soal Tambahan</h3>
+            <div class="example-box">
+              <div class="example-title">Soal:</div>
+              <p>Diketahui f(x) = x + 4 dan g(x) = 2x − 1. Tentukan nilai (g ∘ f)(3)!</p>
+              <div class="example-title">Pembahasan:</div>
+              <p>Gunakan definisi (g ∘ f)(3) = g(f(3)):</p>
+              <ul>
+                <li>Hitung fungsi yang di dalam terlebih dahulu: f(3) = 3 + 4 = 7</li>
+                <li>Masukkan angka 7 ke fungsi yang di luar: g(7) = 2(7) − 1 = 14 − 1 = 13</li>
+              </ul>
+              <p style="margin-bottom:0;">Jadi, nilai dari <strong>(g ∘ f)(3) = 13</strong>.</p>
+            </div>
+
+            ${renderMiniQuizBlock('L4')}
+          `;
+
+        case 'L5':
+          return `
+            <h3>A. Menentukan Fungsi Penyusun yang Belum Diketahui</h3>
+            <p>Dalam beberapa soal, hasil fungsi komposisi dan salah satu fungsi pembentuknya sudah diketahui, lalu kita diminta mencari rumus fungsi pembentuk lainnya.</p>
+
+            <div class="example-box">
+              <div class="example-title">Contoh Soal Fungsi Penyusun:</div>
+              <p>Diketahui f(x) = 2x + 1 dan (f ∘ g)(x) = 6x + 5. Tentukan rumus fungsi g(x)!</p>
+              <div class="example-title">Pembahasan:</div>
+              <p>Jabarkan ruas kiri berdasarkan definisi (f ∘ g)(x) = f(g(x)):</p>
+              <p style="padding-left:12px; line-height:1.9;">
+                (f ∘ g)(x) = 6x + 5<br/>
+                f(g(x)) = 6x + 5<br/>
+                2 · g(x) + 1 = 6x + 5 <em>(karena f(x) = 2x + 1, maka x diganti g(x))</em><br/>
+                2 · g(x) = 6x + 5 − 1<br/>
+                2 · g(x) = 6x + 4<br/>
+                g(x) = (6x + 4) / 2<br/>
+                g(x) = 3x + 2
+              </p>
+              <p style="margin-bottom:0;">Jadi, fungsi penyusunnya adalah <strong>g(x) = 3x + 2</strong>.</p>
+            </div>
+
+            <h3>B. Domain (Daerah Asal) Fungsi Komposisi</h3>
+            <p><strong>Domain</strong> adalah himpunan semua nilai x yang diperbolehkan agar fungsi menghasilkan bilangan real yang terdefinisi. Dalam komposisi (f ∘ g)(x), nilai x harus memenuhi dua syarat:</p>
+            <div class="concept-box">
+              <ol style="margin-bottom:0;">
+                <li>Nilai x harus masuk dalam domain fungsi pertama yang dikerjakan (g).</li>
+                <li>Hasil keluaran g(x) tidak boleh membuat fungsi kedua (f) menjadi tak terdefinisi (misalnya membuat penyebut pecahan menjadi nol).</li>
+              </ol>
+            </div>
+
+            <h3>C. Contoh Soal Domain</h3>
+            <div class="example-box">
+              <div class="example-title">Soal:</div>
+              <p>Diketahui f(x) = 1/x dan g(x) = x + 2. Tentukan (f ∘ g)(x) beserta domainnya!</p>
+              <div class="example-title">Pembahasan:</div>
+              <p style="padding-left:12px; line-height:1.9;">
+                (f ∘ g)(x) = f(g(x))<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= f(x + 2)<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 1 / (x + 2)
+              </p>
+              <p>Pada bentuk pecahan, bagian penyebut (bawah) <strong>tidak boleh sama dengan nol</strong>:</p>
+              <p style="padding-left:12px; font-weight:700;">x + 2 ≠ 0 &nbsp;&rarr;&nbsp; x ≠ −2</p>
+              <p style="margin-bottom:0;">Jadi, <strong>(f ∘ g)(x) = 1 / (x + 2)</strong>, dengan domain <strong>x ≠ −2</strong> (seluruh bilangan real kecuali −2).</p>
+            </div>
+
+            <!-- Visualisasi Mengapa Penyebut Tidak Boleh Nol -->
+            <div class="machine-panel" style="border-color:var(--hot-pink);">
+              <div class="font-pixel" style="font-size:0.62rem; color:var(--bright-yellow); margin-bottom:8px;">
+                ⚠️ VISUALISASI DOMAIN: MENGAPA PENYEBUT TIDAK BOLEH NOL?
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+                <div style="background:#14532d; border:2px solid #2ee673; padding:12px;">
+                  <strong>Jika x = 3 (Valid / Diperbolehkan):</strong><br/>
+                  g(3) = 3 + 2 = 5<br/>
+                  f(5) = 1/5 = 0,2 ✅ (Terdefinisi)
+                </div>
+                <div style="background:#7f1d1d; border:2px solid #f87171; padding:12px;">
+                  <strong>Jika x = −2 (Ditolak / Tidak Valid):</strong><br/>
+                  g(−2) = −2 + 2 = 0<br/>
+                  f(0) = 1/0 = Tak Terdefinisi ❌<br/>
+                  <small>Dalam matematika, suatu bilangan tidak dapat dibagi dengan nol.</small>
+                </div>
+              </div>
+            </div>
+
+            ${renderMiniQuizBlock('L5')}
+          `;
+
+        case 'L6':
+          return `
+            <h3>Penerapan Fungsi Komposisi dalam Kehidupan Sehari-hari</h3>
+            <p>Konsep fungsi komposisi sangat berguna untuk menyelesaikan masalah nyata yang melibatkan <strong>dua tahapan perhitungan atau lebih secara berurutan</strong>, antara lain:</p>
+            <ul>
+              <li><strong>Perhitungan harga akhir belanja</strong> setelah mendapat potongan diskon lalu dikenakan pajak (PPN).</li>
+              <li><strong>Proses konversi satuan</strong> secara bertingkat (misalnya dari mata uang asing ke Rupiah, atau konversi skala suhu).</li>
+              <li><strong>Pengolahan suatu angka</strong> melalui dua aturan atau mesin hitung berurutan.</li>
+              <li><strong>Proses produksi di pabrik</strong> yang mengubah bahan mentah menjadi bahan setengah jadi (tahap 1), lalu diolah menjadi barang siap pakai (tahap 2).</li>
+            </ul>
+
+            <div class="example-box">
+              <div class="example-title">🏪 Contoh Soal Kontekstual (Diskon dan Pajak)</div>
+              <p>Sebuah toko memberikan <strong>diskon 20%</strong> terhadap harga barang. Setelah harga dipotong diskon, barang tersebut dikenakan <strong>pajak sebesar 10%</strong> dari harga setelah diskon. Misalkan harga awal barang adalah x.</p>
+              <ul>
+                <li><strong>Fungsi diskon 20%:</strong> Harga berkurang 20%, sehingga tersisa 80% atau <strong>g(x) = 0,8x</strong></li>
+                <li><strong>Fungsi pajak 10%:</strong> Harga bertambah 10%, sehingga menjadi 110% atau <strong>f(x) = 1,1x</strong></li>
+              </ul>
+              <p><strong>Tentukan fungsi komposisi total harga yang harus dibayar dan hitung jika harga awal barang Rp100.000!</strong></p>
+
+              <div class="example-title">Pembahasan:</div>
+              <p>Karena pajak dikenakan <em>setelah</em> barang mendapat diskon, maka fungsi diskon g(x) bekerja terlebih dahulu, kemudian hasilnya masuk ke fungsi pajak f(x):</p>
+              <p style="padding-left:12px; line-height:1.9;">
+                (f ∘ g)(x) = f(g(x))<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= f(0,8x)<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 1,1(0,8x)<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 0,88x
+              </p>
+              <p>Jika harga awal barang adalah x = Rp100.000:</p>
+              <p style="padding-left:12px; font-weight:700;">(f ∘ g)(100.000) = 0,88 × 100.000 = Rp88.000</p>
+              <p style="margin-bottom:0;">
+                Jadi, harga akhir yang harus dibayar setelah diskon dan pajak adalah <strong>Rp88.000</strong>.<br/>
+                <em>Catatan Penting:</em> Pajak dihitung dari harga setelah diskon (bukan dari harga awal), sehingga urutan tahapan proses sangat menentukan hasil akhir.
+              </p>
+            </div>
+
+            ${renderMiniQuizBlock('L6')}
+          `;
+
+        case 'eval':
+          return renderEvaluationHTML();
+
+        case 'ref':
+          return renderReflectionHTML();
+
+        default:
+          return '';
+      }
+    }
+
+    /* ==================== INTERACTIVE WIDGET LOGIC ==================== */
+    function updateFunctionMachine() {
+      const xInput = parseFloat(document.getElementById('fmInputX')?.value);
+      const x = isNaN(xInput) ? 0 : xInput;
+      const preset = document.getElementById('fmPreset')?.value || '0';
+      const pipe = document.getElementById('fmPipeline');
+      if (!pipe) return;
+
+      let gLabel = '', fLabel = '', gVal = 0, fVal = 0;
+
+      if (preset === '0') {
+        gLabel = 'g(x) = x + 3';
+        fLabel = 'f(x) = 2x';
+        gVal = x + 3;
+        fVal = 2 * gVal;
+      } else if (preset === '1') {
+        gLabel = 'g(x) = x - 1';
+        fLabel = 'f(x) = 2x + 3';
+        gVal = x - 1;
+        fVal = 2 * gVal + 3;
+      } else {
+        gLabel = 'g(x) = x² - 3';
+        fLabel = 'f(x) = 2x + 1';
+        gVal = x * x - 3;
+        fVal = 2 * gVal + 1;
+      }
+
+      pipe.innerHTML = `
+        <div class="machine-node" id="mn1" style="border-color:#93c5fd;">
+          <div style="font-size:0.72rem; color:#93c5fd;">INPUT</div>
+          <div style="font-size:1.1rem; font-weight:800;">x = ${x}</div>
+        </div>
+        <span class="flow-arrow">▶</span>
+        <div class="machine-node" id="mn2" style="border-color:#2ee673; background:#052e16;">
+          <div style="font-size:0.72rem; color:#86efac;">FUNGSI 1</div>
+          <div style="font-size:0.85rem; font-weight:700;">${gLabel}</div>
+        </div>
+        <span class="flow-arrow">▶</span>
+        <div class="machine-node" id="mn3" style="border-color:#fde047;">
+          <div style="font-size:0.72rem; color:#fde047;">HASIL g(${x})</div>
+          <div style="font-size:1.1rem; font-weight:800;">${gVal}</div>
+        </div>
+        <span class="flow-arrow">▶</span>
+        <div class="machine-node" id="mn4" style="border-color:#ff3b9a; background:#500724;">
+          <div style="font-size:0.72rem; color:#fbcfe8;">FUNGSI 2</div>
+          <div style="font-size:0.85rem; font-weight:700;">${fLabel}</div>
+        </div>
+        <span class="flow-arrow">▶</span>
+        <div class="machine-node" id="mn5" style="border-color:#a855f7; background:#3b0764;">
+          <div style="font-size:0.72rem; color:#e9d5ff;">OUTPUT f(g(${x}))</div>
+          <div style="font-size:1.15rem; font-weight:800; color:#2ee673;">${fVal}</div>
+        </div>
+      `;
+    }
+
+    function animateMachinePulse() {
+      updateFunctionMachine();
+      const ids = ['mn1', 'mn2', 'mn3', 'mn4', 'mn5'];
+      ids.forEach((id, idx) => {
+        setTimeout(() => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.add('pulse');
+            setTimeout(() => el.classList.remove('pulse'), 350);
+          }
+        }, idx * 240);
+      });
+    }
+
+    function setOrderMode(mode) {
+      const box = document.getElementById('orderDisplayBox');
+      const btnFG = document.getElementById('btnOrderFG');
+      const btnGF = document.getElementById('btnOrderGF');
+      if (!box) return;
+
+      if (mode === 'fg') {
+        btnFG.style.outline = '3px solid #fde047';
+        btnGF.style.outline = 'none';
+        box.innerHTML = `
+          <div style="color:#ff66b3; font-weight:800; margin-bottom:6px;">Urutan: (f ∘ g)(x) = f(g(x))</div>
+          <p style="font-size:0.9rem; margin-bottom:6px;">Alur: Input x &rarr; g(x) = x − 1 &rarr; f(x − 1) = 2(x − 1) + 3</p>
+          <div style="color:#2ee673; font-weight:800;">Hasil Akhir: (f ∘ g)(x) = 2x + 1</div>
+        `;
+      } else {
+        btnGF.style.outline = '3px solid #fde047';
+        btnFG.style.outline = 'none';
+        box.innerHTML = `
+          <div style="color:#93c5fd; font-weight:800; margin-bottom:6px;">Urutan: (g ∘ f)(x) = g(f(x))</div>
+          <p style="font-size:0.9rem; margin-bottom:6px;">Alur: Input x &rarr; f(x) = 2x + 3 &rarr; g(2x + 3) = (2x + 3) − 1</p>
+          <div style="color:#fde047; font-weight:800;">Hasil Akhir: (g ∘ f)(x) = 2x + 2</div>
+        `;
+      }
+      renderMath();
+    }
+
+    /* ==================== FINAL MISSION: EVALUASI 10 SOAL ==================== */
+    function renderEvaluationHTML() {
+      return `
+        <div style="background:#181326; color:#fff; padding:16px; border:3px solid var(--hot-pink); margin-bottom:18px;">
+          <div class="font-pixel" style="font-size:0.72rem; color:var(--bright-yellow); margin-bottom:6px;">
+            🏆 FINAL MISSION – EVALUASI AKHIR FUNGSI KOMPOSISI
+          </div>
+          <p style="font-size:0.9rem; margin-bottom:0; color:#e2e8f0;">
+            Kerjakan 10 soal berikut secara mandiri. Skor maksimal adalah <strong>100 poin</strong> (10 poin per soal). Jawaban benar juga memberikan tambahan XP!
+          </p>
+        </div>
+
+        <form id="evalForm" onsubmit="event.preventDefault(); gradeEvaluation();">
+          <!-- BAGIAN 1: PILIHAN GANDA (A - E) -->
+          <h3>BAGIAN 1 – PILIHAN GANDA (Soal 1–4)</h3>
+
+          <div class="example-box" style="background:#fff; border-color:#181326;">
+            <p><strong>Soal 1.</strong> Diketahui f(x) = 2x + 3 dan g(x) = x − 1. Bentuk (f ∘ g)(x) adalah ...</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A" /><span>A. 2x + 1</span></label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B" /><span>B. 2x + 2</span></label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C" /><span>C. 2x + 3</span></label>
+            <label class="quiz-option"><input type="radio" name="q1" value="D" /><span>D. 2x + 4</span></label>
+            <label class="quiz-option"><input type="radio" name="q1" value="E" /><span>E. 2x − 1</span></label>
+          </div>
+
+          <div class="example-box" style="background:#fff; border-color:#181326;">
+            <p><strong>Soal 2.</strong> Diketahui f(x) = x² dan g(x) = x + 2. Nilai (f ∘ g)(3) adalah ...</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A" /><span>A. 9</span></label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B" /><span>B. 16</span></label>
+            <label class="quiz-option"><input type="radio" name="q2" value="C" /><span>C. 25</span></label>
+            <label class="quiz-option"><input type="radio" name="q2" value="D" /><span>D. 36</span></label>
+            <label class="quiz-option"><input type="radio" name="q2" value="E" /><span>E. 11</span></label>
+          </div>
+
+          <div class="example-box" style="background:#fff; border-color:#181326;">
+            <p><strong>Soal 3.</strong> Diketahui f(x) = 3x − 2 dan g(x) = x + 4. Bentuk (g ∘ f)(x) adalah ...</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A" /><span>A. 3x + 2</span></label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B" /><span>B. 3x + 4</span></label>
+            <label class="quiz-option"><input type="radio" name="q3" value="C" /><span>C. 3x − 6</span></label>
+            <label class="quiz-option"><input type="radio" name="q3" value="D" /><span>D. 3x − 2</span></label>
+            <label class="quiz-option"><input type="radio" name="q3" value="E" /><span>E. 3x + 10</span></label>
+          </div>
+
+          <div class="example-box" style="background:#fff; border-color:#181326;">
+            <p><strong>Soal 4.</strong> Diketahui f(x) = 1/x dan g(x) = x + 3. Domain dari (f ∘ g)(x) adalah ...</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="A" /><span>A. x ≠ 0</span></label>
+            <label class="quiz-option"><input type="radio" name="q4" value="B" /><span>B. x ≠ 3</span></label>
+            <label class="quiz-option"><input type="radio" name="q4" value="C" /><span>C. x ≠ −3</span></label>
+            <label class="quiz-option"><input type="radio" name="q4" value="D" /><span>D. x ≠ 1/3</span></label>
+            <label class="quiz-option"><input type="radio" name="q4" value="E" /><span>E. Semua bilangan real</span></label>
+          </div>
+
+          <!-- BAGIAN 2: BENAR ATAU SALAH -->
+          <h3>BAGIAN 2 – BENAR ATAU SALAH (Soal 5–6)</h3>
+
+          <div class="example-box" style="background:#fff; border-color:#181326;">
+            <p><strong>Soal 5.</strong> Pada umumnya, hasil (f ∘ g)(x) selalu sama dengan (g ∘ f)(x).</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="BENAR" /><span>BENAR</span></label>
+            <label class="quiz-option"><input type="radio" name="q5" value="SALAH" /><span>SALAH</span></label>
+          </div>
+
+          <div class="example-box" style="background:#fff; border-color:#181326;">
+            <p><strong>Soal 6.</strong> Fungsi identitas I(x) = x memenuhi (f ∘ I)(x) = f(x).</p>
+            <label class="quiz-option"><input type="radio" name="q6" value="BENAR" /><span>BENAR</span></label>
+            <label class="quiz-option"><input type="radio" name="q6" value="SALAH" /><span>SALAH</span></label>
+          </div>
+
+          <!-- BAGIAN 3: MENJODOHKAN -->
+          <h3>BAGIAN 3 – MENJODOHKAN (Soal 7–8)</h3>
+
+          <div class="example-box" style="background:#fff; border-color:#181326;">
+            <p><strong>Soal 8.</strong> Diketahui f(x) = 2x + 1 dan g(x) = x². Pasangkan bentuk pada Kolom A dengan hasil yang tepat pada Kolom B.</p>
+            <div class="match-row">
+              <strong>1. f(g(x))</strong>
+              <select name="q8_1" class="match-select">
+                <option value="">-- Pilih Hasil --</option>
+                <option value="A">A. 9</option>
+                <option value="B">B. 5</option>
+                <option value="C">C. 2x² + 1</option>
+                <option value="D">D. (2x + 1)²</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <strong>2. g(f(x))</strong>
+              <select name="q8_2" class="match-select">
+                <option value="">-- Pilih Hasil --</option>
+                <option value="A">A. 9</option>
+                <option value="B">B. 5</option>
+                <option value="C">C. 2x² + 1</option>
+                <option value="D">D. (2x + 1)²</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <strong>3. f(2)</strong>
+              <select name="q8_3" class="match-select">
+                <option value="">-- Pilih Hasil --</option>
+                <option value="A">A. 9</option>
+                <option value="B">B. 5</option>
+                <option value="C">C. 2x² + 1</option>
+                <option value="D">D. (2x + 1)²</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <strong>4. g(3)</strong>
+              <select name="q8_4" class="match-select">
+                <option value="">-- Pilih Hasil --</option>
+                <option value="A">A. 9</option>
+                <option value="B">B. 5</option>
+                <option value="C">C. 2x² + 1</option>
+                <option value="D">D. (2x + 1)²</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- BAGIAN 4: ISIAN SINGKAT -->
+          <h3>BAGIAN 4 – ISIAN SINGKAT (Soal 9–10)</h3>
+
+          <div class="example-box" style="background:#fff; border-color:#181326;">
+            <p><strong>Soal 9.</strong> Diketahui f(x) = 3x + 2 dan g(x) = x − 5. Tentukan (f ∘ g)(x)!</p>
+            <input type="text" name="q9" placeholder="Contoh: 3x - 13"
+              style="width:100%; max-width:300px; padding:10px; border:2px solid #181326; font-weight:700;" />
+          </div>
+
+          <div class="example-box" style="background:#fff; border-color:#181326;">
+            <p><strong>Soal 10.</strong> Diketahui f(x) = x + 2 dan g(x) = 2x. Tentukan nilai (g ∘ f)(4)!</p>
+            <input type="text" name="q10" placeholder="Ketik angka hasil..."
+              style="width:100%; max-width:300px; padding:10px; border:2px solid #181326; font-weight:700;" />
+          </div>
+
+          <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
+            <button type="submit" class="btn-arcade">★ KIRIM &amp; NILAI EVALUASI</button>
+            <button type="button" class="btn-pixel-yellow" onclick="document.getElementById('evalForm').reset(); document.getElementById('evalResultBox').innerHTML='';">
+              ULANGI ISIAN
+            </button>
+          </div>
+        </form>
+
+        <div id="evalResultBox" style="margin-top:22px;">
+          ${state.evalResult ? renderEvalReport(state.evalResult) : ''}
+        </div>
+      `;
+    }
+
+    function normalizeMathInput(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/[−–—]/g, '-');
+    }
+
+    function gradeEvaluation() {
+      const form = document.getElementById('evalForm');
+      const fd = new FormData(form);
+
+      let totalPoints = 0;
+      let fullCorrectCount = 0;
+      const details = [];
+
+      // Soal 1 (A)
+      const a1 = fd.get('q1') || '-';
+      const ok1 = a1 === 'A';
+      if (ok1) { totalPoints += 10; fullCorrectCount++; }
+      details.push({
+        no: 1, user: a1, key: 'A', pts: ok1 ? 10 : 0, ok: ok1,
+        exp: 'f(g(x)) = 2(x − 1) + 3 = 2x − 2 + 3 = 2x + 1.'
+      });
+
+      // Soal 2 (C)
+      const a2 = fd.get('q2') || '-';
+      const ok2 = a2 === 'C';
+      if (ok2) { totalPoints += 10; fullCorrectCount++; }
+      details.push({
+        no: 2, user: a2, key: 'C', pts: ok2 ? 10 : 0, ok: ok2,
+        exp: 'g(3) = 3 + 2 = 5, kemudian f(5) = 5² = 25.'
+      });
+
+      // Soal 3 (A)
+      const a3 = fd.get('q3') || '-';
+      const ok3 = a3 === 'A';
+      if (ok3) { totalPoints += 10; fullCorrectCount++; }
+      details.push({
+        no: 3, user: a3, key: 'A', pts: ok3 ? 10 : 0, ok: ok3,
+        exp: 'g(f(x)) = (3x − 2) + 4 = 3x + 2.'
+      });
+
+      // Soal 4 (C)
+      const a4 = fd.get('q4') || '-';
+      const ok4 = a4 === 'C';
+      if (ok4) { totalPoints += 10; fullCorrectCount++; }
+      details.push({
+        no: 4, user: a4, key: 'C', pts: ok4 ? 10 : 0, ok: ok4,
+        exp: '(f ∘ g)(x) = 1/(x + 3). Penyebut tidak boleh nol (x + 3 ≠ 0), sehingga x ≠ −3.'
+      });
+
+      // Soal 5 (SALAH)
+      const a5 = fd.get('q5') || '-';
+      const ok5 = a5 === 'SALAH';
+      if (ok5) { totalPoints += 10; fullCorrectCount++; }
+      details.push({
+        no: 5, user: a5, key: 'SALAH', pts: ok5 ? 10 : 0, ok: ok5,
+        exp: 'Fungsi komposisi pada umumnya tidak bersifat komutatif. Urutan fungsi dapat menghasilkan rumus yang berbeda.'
+      });
+
+      // Soal 6 (BENAR)
+      const a6 = fd.get('q6') || '-';
+      const ok6 = a6 === 'BENAR';
+      if (ok6) { totalPoints += 10; fullCorrectCount++; }
+      details.push({
+        no: 6, user: a6, key: 'BENAR', pts: ok6 ? 10 : 0, ok: ok6,
+        exp: 'f(I(x)) = f(x), karena fungsi identitas I(x) = x tidak mengubah nilai fungsi asal.'
+      });
+
+      // Soal 7 Menjodohkan (1-B, 2-D, 3-A, 4-C) -> parsial 2.5 per pasangan
+      const m7 = [
+        fd.get('q7_1') === 'B',
+        fd.get('q7_2') === 'D',
+        fd.get('q7_3') === 'A',
+        fd.get('q7_4') === 'C'
+      ];
+      const m7Correct = m7.filter(Boolean).length;
+      const pts7 = m7Correct * 2.5;
+      totalPoints += pts7;
+      if (m7Correct === 4) fullCorrectCount++;
+      details.push({
+        no: 7,
+        user: `1-${fd.get('q7_1') || '?'}, 2-${fd.get('q7_2') || '?'}, 3-${fd.get('q7_3') || '?'}, 4-${fd.get('q7_4') || '?'}`,
+        key: '1-B, 2-D, 3-A, 4-C',
+        pts: pts7,
+        ok: m7Correct === 4,
+        exp: 'Domain = himpunan nilai masukan (B); Kodomain = himpunan tujuan (D); Range = himpunan hasil yang diperoleh (A); Fungsi identitas = fungsi yang memetakan x ke x (C).'
+      });
+
+      // Soal 8 Menjodohkan (1-C, 2-D, 3-B, 4-A) -> parsial 2.5 per pasangan
+      const m8 = [
+        fd.get('q8_1') === 'C',
+        fd.get('q8_2') === 'D',
+        fd.get('q8_3') === 'B',
+        fd.get('q8_4') === 'A'
+      ];
+      const m8Correct = m8.filter(Boolean).length;
+      const pts8 = m8Correct * 2.5;
+      totalPoints += pts8;
+      if (m8Correct === 4) fullCorrectCount++;
+      details.push({
+        no: 8,
+        user: `1-${fd.get('q8_1') || '?'}, 2-${fd.get('q8_2') || '?'}, 3-${fd.get('q8_3') || '?'}, 4-${fd.get('q8_4') || '?'}`,
+        key: '1-C, 2-D, 3-B, 4-A',
+        pts: pts8,
+        ok: m8Correct === 4,
+        exp: 'f(g(x)) = 2(x²) + 1 = 2x² + 1 (C); g(f(x)) = (2x + 1)² (D); f(2) = 2(2) + 1 = 5 (B); g(3) = 3² = 9 (A).'
+      });
+
+      // Soal 9 Isian (3x - 13)
+      const raw9 = fd.get('q9') || '';
+      const norm9 = normalizeMathInput(raw9);
+      const ok9 = norm9 === '3x-13' || norm9 === '-13+3x';
+      if (ok9) { totalPoints += 10; fullCorrectCount++; }
+      details.push({
+        no: 9, user: raw9 || '-', key: '3x − 13', pts: ok9 ? 10 : 0, ok: ok9,
+        exp: 'f(g(x)) = 3(x − 5) + 2 = 3x − 15 + 2 = 3x − 13.'
+      });
+
+      // Soal 10 Isian (12)
+      const raw10 = fd.get('q10') || '';
+      const norm10 = normalizeMathInput(raw10);
+      const ok10 = norm10 === '12';
+      if (ok10) { totalPoints += 10; fullCorrectCount++; }
+      details.push({
+        no: 10, user: raw10 || '-', key: '12', pts: ok10 ? 10 : 0, ok: ok10,
+        exp: '(g ∘ f)(4) = g(f(4)). Hitung f(4) = 4 + 2 = 6, lalu g(6) = 2(6) = 12.'
+      });
+
+      const score = Math.round(totalPoints * 10) / 10;
+      const wrongCount = 10 - fullCorrectCount;
+      const pct = Math.round(score);
+
+      let rankMsg = '';
+      if (score >= 90) {
+        rankMsg = 'SSS RANK! Penguasaan materi sangat baik.';
+      } else if (score >= 80) {
+        rankMsg = 'A RANK! Kamu sudah memahami materi dengan baik.';
+      } else if (score >= 70) {
+        rankMsg = 'B RANK! Terus tingkatkan pemahamanmu.';
+      } else {
+        rankMsg = 'C RANK! Ayo pelajari kembali materi dan coba lagi.';
+      }
+
+      // Berikan XP berdasarkan skor (maks 100 XP)
+      const earnedXP = Math.round(score);
+      const prevBest = state.evalScore || 0;
+      if (earnedXP > prevBest) {
+        addXP(earnedXP - prevBest, 'Evaluasi Akhir!');
+      } else {
+        showToast(`Evaluasi Selesai! Skor: ${score}`);
+      }
+
+      state.evalScore = Math.max(prevBest, score);
+      state.evalResult = {
+        score,
+        fullCorrectCount,
+        wrongCount,
+        pct,
+        rankMsg,
+        earnedXP,
+        details
+      };
+      saveState();
+
+      const resBox = document.getElementById('evalResultBox');
+      resBox.innerHTML = renderEvalReport(state.evalResult);
+      resBox.scrollIntoView({ behavior: 'smooth' });
+      renderMath();
+    }
+
+    function renderEvalReport(res) {
+      return `
+        <div style="border:4px solid #181326; background:#14142b; color:#fff; padding:20px;">
+          <div class="font-pixel" style="font-size:0.75rem; color:var(--bright-yellow); margin-bottom:10px;">
+            📊 HASIL EVALUASI OTOMATIS
+          </div>
+          <div style="background:#23132e; border:3px solid var(--hot-pink); padding:14px; margin-bottom:14px;">
+            <div class="font-pixel" style="font-size:0.85rem; color:var(--electric-green); margin-bottom:8px;">
+              ${res.rankMsg}
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; font-size:0.92rem;">
+              <div><strong>Skor Akhir:</strong> <span style="color:#fde047; font-size:1.1rem;">${res.score} / 100</span></div>
+              <div><strong>Jawaban Benar:</strong> ${res.fullCorrectCount} soal</div>
+              <div><strong>Jawaban Salah:</strong> ${res.wrongCount} soal</div>
+              <div><strong>Persentase:</strong> ${res.pct}%</div>
+              <div><strong>XP Evaluasi:</strong> <span style="color:#2ee673;">+${res.earnedXP} XP</span></div>
+            </div>
+          </div>
+
+          <h4 style="color:#ff66b3; margin-bottom:10px; font-weight:800;">Pembahasan Seluruh Soal:</h4>
+          ${res.details.map(d => `
+            <div style="background:#fff; color:#181326; border-left:6px solid ${d.ok ? '#16a34a' : '#dc2626'}; padding:10px 12px; margin-bottom:8px; font-size:0.9rem;">
+              <div style="display:flex; justify-content:space-between; font-weight:800;">
+                <span>Soal ${d.no} (${d.ok ? '✓ Benar' : d.pts > 0 ? '◐ Parsial' : '✗ Salah'})</span>
+                <span>Poin: ${d.pts} / 10</span>
+              </div>
+              <div>Jawabanmu: <strong>${d.user}</strong> | Kunci: <strong>${d.key}</strong></div>
+              <div style="margin-top:4px; color:#334155;"><em>Pembahasan:</em> ${d.exp}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ==================== FINAL LOG: REFLEKSI PEMBELAJARAN ==================== */
+    function renderReflectionHTML() {
+      const saved = state.reflection || {};
+      const scaleQuestions = [
+        { key: 'r1', text: '1. Apakah kamu sudah memahami pengertian fungsi komposisi?' },
+        { key: 'r2', text: '2. Apakah kamu dapat membedakan (f ∘ g)(x) dan (g ∘ f)(x)?' },
+        { key: 'r3', text: '3. Apakah kamu dapat menentukan hasil komposisi dua fungsi?' },
+        { key: 'r4', text: '4. Apakah kamu sudah memahami cara menghitung nilai fungsi komposisi?' },
+        { key: 'r5', text: '5. Apakah kamu dapat menentukan fungsi penyusun yang belum diketahui?' },
+        { key: 'r6', text: '6. Apakah kamu memahami cara menentukan domain fungsi komposisi?' }
+      ];
+
+      return `
+        <div style="background:#181326; color:#fff; padding:16px; border:3px solid var(--electric-blue); margin-bottom:18px;">
+          <div class="font-pixel" style="font-size:0.75rem; color:var(--bright-yellow); margin-bottom:8px;">
+            📜 REFLEKSI PEMBELAJARAN
+          </div>
+          <p style="font-size:0.92rem; margin-bottom:0; color:#e2e8f0;">
+            “Selamat, Player! Kamu telah menyelesaikan perjalanan pembelajaran Fungsi Komposisi. Sebelum meninggalkan permainan, mari lihat kembali apa saja yang telah kamu pelajari.”
+          </p>
+        </div>
+
+        <form id="reflectionForm" onsubmit="event.preventDefault(); saveReflection();">
+          <p style="font-weight:800; color:#9d174d; margin-bottom:10px;">
+            Skala Pemahaman (1 = Sangat Belum Paham, 5 = Sangat Paham):
+          </p>
+          ${scaleQuestions.map(q => {
+            const val = saved[q.key] || '';
+            return `
+              <div style="background:#fff; border:2px solid #181326; padding:12px; margin-bottom:10px;">
+                <div style="font-weight:700;">${q.text}</div>
+                <input type="hidden" name="${q.key}" id="input_${q.key}" value="${val}" />
+                <div class="scale-group" id="group_${q.key}">
+                  ${[1, 2, 3, 4, 5].map(num => `
+                    <button type="button" class="scale-btn ${String(val) === String(num) ? 'selected' : ''}"
+                      onclick="selectScale('${q.key}', ${num})">${num} ★</button>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <div style="background:#fff; border:2px solid #181326; padding:12px; margin-bottom:10px;">
+            <label style="font-weight:700; display:block; margin-bottom:6px;">
+              7. Materi apa yang paling mudah kamu pahami?
+            </label>
+            <select name="r7" class="match-select">
+              <option value="">-- Pilih Materi --</option>
+              <option value="Pengertian Fungsi & Komposisi" ${saved.r7 === 'Pengertian Fungsi & Komposisi' ? 'selected' : ''}>Level 01 – Pengertian Fungsi &amp; Komposisi</option>
+              <option value="Notasi & Sifat Fungsi Komposisi" ${saved.r7 === 'Notasi & Sifat Fungsi Komposisi' ? 'selected' : ''}>Level 02 – Notasi &amp; Sifat Fungsi Komposisi</option>
+              <option value="Menentukan Hasil Komposisi Fungsi" ${saved.r7 === 'Menentukan Hasil Komposisi Fungsi' ? 'selected' : ''}>Level 03 – Menentukan Hasil Komposisi Fungsi</option>
+              <option value="Nilai Fungsi Komposisi" ${saved.r7 === 'Nilai Fungsi Komposisi' ? 'selected' : ''}>Level 04 – Nilai Fungsi Komposisi</option>
+              <option value="Fungsi Penyusun & Domain" ${saved.r7 === 'Fungsi Penyusun & Domain' ? 'selected' : ''}>Level 05 – Fungsi Penyusun &amp; Domain</option>
+              <option value="Penerapan Sehari-hari" ${saved.r7 === 'Penerapan Sehari-hari' ? 'selected' : ''}>Level 06 – Penerapan Sehari-hari</option>
+            </select>
+          </div>
+
+          <div style="background:#fff; border:2px solid #181326; padding:12px; margin-bottom:10px;">
+            <label style="font-weight:700; display:block; margin-bottom:6px;">
+              8. Materi apa yang masih terasa sulit?
+            </label>
+            <input type="text" name="r8" value="${saved.r8 || ''}" placeholder="Tuliskan materi yang masih perlu dilatih..."
+              style="width:100%; padding:8px; border:2px solid #181326;" />
+          </div>
+
+          <div style="background:#fff; border:2px solid #181326; padding:12px; margin-bottom:10px;">
+            <div style="font-weight:700; margin-bottom:6px;">
+              9. Apakah tampilan dan sistem permainan membantumu memahami materi?
+            </div>
+            <label class="quiz-option"><input type="radio" name="r9" value="Sangat Membantu" ${saved.r9 === 'Sangat Membantu' ? 'checked' : ''} /><span>Ya, sangat membantu dan menyenangkan!</span></label>
+            <label class="quiz-option"><input type="radio" name="r9" value="Cukup Membantu" ${saved.r9 === 'Cukup Membantu' ? 'checked' : ''} /><span>Cukup membantu memahami alur fungsi.</span></label>
+            <label class="quiz-option"><input type="radio" name="r9" value="Perlu Pendampingan" ${saved.r9 === 'Perlu Pendampingan' ? 'checked' : ''} /><span>Masih memerlukan penjelasan tambahan dari guru.</span></label>
+          </div>
+
+          <div style="background:#fff; border:2px solid #181326; padding:12px; margin-bottom:10px;">
+            <label style="font-weight:700; display:block; margin-bottom:6px;">
+              10. Apa hal baru yang kamu pelajari setelah mengikuti pembelajaran ini?
+            </label>
+            <textarea name="r10" rows="2" placeholder="Tuliskan hal baru yang kamu dapatkan..."
+              style="width:100%; padding:8px; border:2px solid #181326; font-family:inherit;">${saved.r10 || ''}</textarea>
+          </div>
+
+          <div style="background:#fefce8; border:3px solid #ca8a04; padding:14px; margin-bottom:14px;">
+            <label style="font-weight:800; color:#854d0e; display:block; margin-bottom:6px;">
+              Kesimpulan Belajar:
+            </label>
+            <p style="font-size:0.9rem; margin-bottom:6px;">“Setelah menyelesaikan pembelajaran ini, saya memahami bahwa ...”</p>
+            <textarea name="rConclusion" rows="3" placeholder="Lanjutkan kalimat kesimpulan di atas..."
+              style="width:100%; padding:8px; border:2px solid #181326; font-family:inherit;">${saved.rConclusion || ''}</textarea>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <button type="submit" class="btn-pixel-pink">💾 SIMPAN REFLEKSI</button>
+            <button type="button" class="btn-arcade" style="font-size:0.72rem;" onclick="finishJourney()">🏁 SELESAI</button>
+          </div>
+        </form>
+
+        <div id="reflectionStatusBox" style="margin-top:16px;"></div>
+      `;
+    }
+
+    function selectScale(key, val) {
+      document.getElementById(`input_${key}`).value = val;
+      const btns = document.querySelectorAll(`#group_${key} .scale-btn`);
+      btns.forEach((b, idx) => {
+        if (idx + 1 === val) b.classList.add('selected');
+        else b.classList.remove('selected');
+      });
+    }
+
+    function saveReflection() {
+      const form = document.getElementById('reflectionForm');
+      const fd = new FormData(form);
+      const data = {};
+      for (const [k, v] of fd.entries()) {
+        data[k] = v;
+      }
+      const isFirstTime = !state.reflection;
+      state.reflection = data;
+      if (isFirstTime) {
+        addXP(20, 'Refleksi Tersimpan!');
+      } else {
+        saveState();
+        showToast('Refleksi berhasil diperbarui!');
+      }
+
+      const box = document.getElementById('reflectionStatusBox');
+      box.innerHTML = `
+        <div class="feedback-banner success">
+          ✓ Refleksi pembelajaran telah tersimpan di penyimpanan lokal perangkatmu!
+        </div>
+      `;
+    }
+
+    function finishJourney() {
+      saveReflection();
+      const box = document.getElementById('reflectionStatusBox');
+      box.innerHTML = `
+        <div style="background:#181326; color:#fff; border:4px solid var(--electric-green); padding:20px; text-align:center;">
+          <div class="font-pixel" style="font-size:0.8rem; color:var(--bright-yellow); margin-bottom:10px;">
+            🎉 SELAMAT, ${state.playerName.toUpperCase()}! MISI TAMAT! 🎉
+          </div>
+          <p style="font-size:0.95rem; margin-bottom:10px;">
+            Kamu telah menyelesaikan petualangan belajar <strong>Fungsi Komposisi</strong> dengan total perolehan <strong>${state.xp} XP</strong> dan skor evaluasi <strong>${state.evalScore !== null ? state.evalScore : 0}/100</strong>.
+          </p>
+          <p style="font-size:0.85rem; color:#86efac; margin-bottom:0;">
+            Terus asah kemampuan matematikamu untuk petualangan berikutnya!
+          </p>
+        </div>
+      `;
+    }
+
+    /* ==================== OPEN LEVEL CONTROLLER ==================== */
+    function openLevel(id, shouldScroll = false) {
+      state.activeStep = id;
+      saveState();
+
+      const lvlObj = LEVELS.find(l => l.id === id) || LEVELS[0];
+      document.getElementById('workspaceWinTitle').textContent = `${lvlObj.short} – ${lvlObj.title.toUpperCase()}`;
+      document.getElementById('workspaceContent').innerHTML = getLevelHTML(id);
+
+      const idx = LEVELS.findIndex(l => l.id === id);
+      document.getElementById('prevLevelBtn').disabled = idx <= 0;
+      document.getElementById('prevLevelBtn').style.opacity = idx <= 0 ? '0.45' : '1';
+      document.getElementById('nextLevelBtn').disabled = idx >= LEVELS.length - 1;
+      document.getElementById('nextLevelBtn').style.opacity = idx >= LEVELS.length - 1 ? '0.45' : '1';
+
+      if (id === 'L1') updateFunctionMachine();
+      if (id === 'L2') setOrderMode('fg');
+
+      renderMath();
+
+      if (shouldScroll) {
+        scrollToSection('workspaceSection');
+      }
+    }
+
+    function renderMath() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    /* ==================== BOOTSTRAP APP ==================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateUIState();
+      openLevel(state.activeStep || 'L1', false);
+      setTimeout(renderMath, 300);
+    });
+  </script>
+</body>
+</html>
